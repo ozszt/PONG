@@ -23,7 +23,7 @@ In playing mode, disable BTN3 and BTN4 when playing with an AI
 void main() {
     displayStartScreen(); // Sida med egen pong logo och våra namn på botten
     delay(5);
-    mainScreen();         
+    displaymainScreen();         
     saveData();
     displayEndingScreen();
 }

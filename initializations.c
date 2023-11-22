@@ -1,16 +1,20 @@
 /* Initialization of ports, buttons and timers */
-/*
-BTN1 --> RF1, Port F bit 1
-BTN2 --> RD5
-BTN3 --> RD6
-BTN4 --> RD7
-SW1 --> RD8
-SW4 --> RD11
+
+
+ /*
+SW1: pause game, endast enabled under spel. Uses RD8
+SW4: Mute/play sound - Always available. Uses RD11
+Jobba med interrupts med dessa, alt ta deras värde och använd det
+
+BTN1: select/ player2 up. Uses RF1
+BTN2: next option / player2 down. Uses RD5
+BTN3: nav left / player1 down. Uses RD6
+BTN4: nav right / player1 up. Uses RD7
 
 For Oneplayer BTN1 and BTN2 must be blocked/ not read.
-*/
+ */   
 
-void labinit( void )
+void portsinit( void )
 {
   volatile unsigned int* trise = (volatile unsigned int*) 0xbf886100; // For LEDS
   *trise &= 0xFF00; 
@@ -25,17 +29,11 @@ void labinit( void )
   char btn4 = (PORTD >> 7) & 0b1;
   char sw1 = (PORTD >> 8) & 0b1;
   char sw4 = (PORTD >> 11) & 0b1; // Read bit 12 of PORTD
-
-  // Pointers
-  volatile char* btn1ptr = (volatile char*) &btn1;
-  volatile char* btn2ptr = (volatile char*) &btn2;
-  volatile char* btn3ptr = (volatile char*) &btn3;
-  volatile char* btn4ptr = (volatile char*) &btn4;
-  volatile char* sw1ptr = (volatile char*) &sw1;
-  volatile char* sw4ptr = (volatile char*) &sw4;
-    
+  
   interuptinit(); // For pause game
 }
+
+
 
 /*
 void oneplayerInit() {

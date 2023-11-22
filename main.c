@@ -2,7 +2,7 @@
 
 /**
  * Should include initialization of buttons, clocks, timers etc....
- * 
+ * Start up display....
 */
 
 int main() {

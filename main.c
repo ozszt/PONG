@@ -32,20 +32,9 @@ int main(void) {
 	TRISFCLR = 0x70;
 	TRISGCLR = 0x200;
 	
-	/* Set up input pins */
+	/* Set up input pins */ // Already done? What is the difference to PORTD directly?
 	TRISDSET = (1 << 8);
 	TRISFSET = (1 << 1);
-
- /*
-SW1: pause game, endast enabled under spel
-SW4: Mute/play sound - Always available
-Jobba med interrupts med dessa, alt ta deras värde och använd det
-
-BTN1: select/ player2 up 
-BTN2: next option / player2 down
-BTN3: nav left / player1 down 
-BTN4: nav right / player1 up
- */   
 
 	/* Set up SPI as master */
 	SPI2CON = 0;
@@ -53,7 +42,7 @@ BTN4: nav right / player1 up
 	/* SPI2STAT bit SPIROV = 0; */
 	SPI2STATCLR = 0x40;
 	/* SPI2CON bit CKP = 1; */
-    SPI2CONSET = 0x40;
+    	SPI2CONSET = 0x40;
 	/* SPI2CON bit MSTEN = 1; */
 	SPI2CONSET = 0x20;
 	/* SPI2CON bit ON = 1; */
@@ -68,11 +57,11 @@ BTN4: nav right / player1 up
 	
 	display_image(96, icon);
 	
-	labinit(); /* Do any lab-specific initialization */
+	portsinit();
 
 	while( 1 )
 	{
-	  labwork(); /* Do lab-specific things again and again */
+	  playgame(); /* Do lab-specific things again and again */
 	}
 	return 0;
 }

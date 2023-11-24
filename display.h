@@ -19,13 +19,21 @@
 #define DISPLAY_TURN_OFF_VDD (PORTFSET = 0x40)
 #define DISPLAY_TURN_OFF_VBAT (PORTFSET = 0x20)
 
-/* Declare display-related functions from mipslabfunc.c */
+/* Declare display-related functions from display.c */
 void display_image(int x, const uint8_t *data);
 void display_init(void);
 void display_string(int line, char *s);
 void display_update(void);
 uint8_t spi_send_recv(uint8_t data);
+void display_update(void);
+void display_pixel(int x, int y);
 
+/* Declare bitmap array containing font */
+extern const uint8_t const font[128*8];
+/* Declare bitmap array containing icon */
+extern const uint8_t const icon[128];
+/* Declare text buffer for display output */
+extern char textbuffer[4][16];
 
 void quicksleep(int cyc);
 // void display_debug( volatile int * const addr ); Add?

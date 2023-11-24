@@ -1,0 +1,2 @@
+AI.c.o: AI.c
+AI.c :

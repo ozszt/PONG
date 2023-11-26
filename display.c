@@ -87,7 +87,6 @@ void display_pixel(int x1,int y1){
 }
 
 
-
 /* quicksleep:  A simple function to create a small delay. Very inefficient use of computing resources,
    but very handy in some special cases.
    Written by Fredrik Lundvall & Axel Isaksson */
@@ -146,24 +145,51 @@ uint8_t spi_send_recv(uint8_t data)
 }
 
 /**
- * Display a string *s on line line
- * Written by Fredrik Lundvall & Axel Isaksson
- * Comments by Chloe Wabingga
+ * Display a line of string *s, 
+ * Original code by Fredrik Lundvall & Axel Isaksson
+ * Modified by Chloe Wabingga
 */
-void display_string(int line, char *s) {
-	int i;
-	if(line < 0 || line >= 4)
-		return;
+void display_string(int x, int y, char *s) {
+	/* x: beginning of string */
+	int i, chara, col, c, row, pixel;
+
+	/* Empty string */
 	if(!s)
 		return;
 	
+	/* Put strings to the textbuffer array*/
 	for(i = 0; i < 16; i++)
 		if(*s) {
-			screenArray[line][i] = *s;
+			textbuffer[i] = *s;
 			s++;
 		} else
-			screenArray[line][i] = ' ';
+			textbuffer[i] = ' ';
+
+	/* Put string in screen array. Up to 16 characters per line. */
+	for (chara = 0; chara < 16; chara++)
+	{
+		/* Currect character to display */
+		c = textbuffer[chara];
+		
+		/* Each character displayed by an 8x8 pixel */
+		for(col = 0; col < 8; col++) {
+
+			/* Get the pixel-data on the column */
+			pixel = font[c * 8 + col];
+
+			for (row = 0; row < 8; row++)
+			{
+				/* Check if any pixels are to be set */
+				if ((pixel >> row) & 0x1)
+				{
+					display_pixel(x+8*chara+col,y+row);
+				}
+			}
+		}	
+	}
+	
 }
+	
 
 
 /**
@@ -197,12 +223,26 @@ void user_isr( void )
 }
 
 /**
- * 
+ * Code by Chloe Wabingga
+*/
+void display_clear(void) {
+	int page, column;
+	
+	for (page = 0; page < 4; page++)
+	{
+		for (column = 0; column < 128; column++) {
+			screenArray[column][page] = 0;
+		}
+	}
+}
+
+/**
+ * 1 if pixel, 2 if string
  * Original code by Fredrik Lundvall & Axel Isaksson
  * Modified by Chloe Wabingga
 */
 void display_update(void) {
-	int curPage, curColumn, k;
+	int curPage, curColumn, k, j, c;
 	int byte;
 
 	/* Iterate over the pages, column by column. Based on the pseudocode from the reference manual */
@@ -219,13 +259,16 @@ void display_update(void) {
 		
 		DISPLAY_CHANGE_TO_DATA_MODE;
 		
+		
 		/* Send byte to SPI */
 		for(curColumn = 0; curColumn < 128; curColumn++) {
 			byte = screenArray[curColumn][curPage];
 			spi_send_recv(byte);
-		} 
+		} 	
+
 	}	
 }
+
 
 /**
  * Converts a number to hexadecimal ASCII digits

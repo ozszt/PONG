@@ -1,5 +1,8 @@
 /* Initialization of ports, buttons and timers */
 
+#include "globalvars.h"
+
+char btn1, btn2, btn3, btn4, sw1, sw4;
 
  /*
 SW1: pause game, endast enabled under spel. Uses RD8
@@ -23,12 +26,12 @@ void portsinit( void )
   // For now, we are initializing all buttons. To be changed later, see oneplayer init and multiplayer init
   PORTD &= 0b100111100000; // Set switches and BTN 2 here and then AND it in multiplayer mode?
   
-  char btn1 = (PORTF >> 1) & 0b1;
-  char btn2 = (PORTD >> 5) & 0b1;
-  char btn3 = (PORTD >> 6) & 0b1;
-  char btn4 = (PORTD >> 7) & 0b1;
-  char sw1 = (PORTD >> 8) & 0b1;
-  char sw4 = (PORTD >> 11) & 0b1; // Read bit 12 of PORTD
+  btn1 = (PORTF >> 1) & 0b1;
+  btn2 = (PORTD >> 5) & 0b1;
+  btn3 = (PORTD >> 6) & 0b1;
+  btn4 = (PORTD >> 7) & 0b1;
+  sw1 = (PORTD >> 8) & 0b1;
+  sw4 = (PORTD >> 11) & 0b1; // Read bit 12 of PORTD
   
   interuptinit(); // For pause game
 }

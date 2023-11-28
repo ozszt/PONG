@@ -26,7 +26,7 @@ volatile int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
 
 // Need to add BTN2 for back?
 void displayStartScreen() {
-    volatile int* playGamePtr = &playGame;
+    volatile int* playGamePtr = &playGame; // make this an int
     volatile int* gameModePtr = &gameMode;
     volatile int* difficultyPtr = &difficulty;
 

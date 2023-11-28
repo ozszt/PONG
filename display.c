@@ -86,6 +86,26 @@ void display_pixel(int x1,int y1){
 
 }
 
+void display_clear_pixel(int x1, int y1){
+	/* Check if valid coordinates */
+    if(x1 <= 0 || x1 >= 128 || y1 <= 0 || y1 >= 32)
+        return;
+	
+	/* (1,1) is first row and first column, take 1 from x and y due to zero-indexing*/
+	int x = x1 - 1;
+	int y = y1 - 1;
+
+	/* Setting the byte in the correct row page-wise is aided by the remainder of y % 8 */
+	/* Example: y = 18 is the second row in page 3. (18 - 1) % 8 = 1. We need to shift the enable bit 1 spot to the left. */
+	int bit_offset = y % 8;                 
+
+	/* Get page number */
+    int page  = y / 8; 
+
+    /* Enable the correct bit in the array */
+    screenArray[x][page] &= 0x0 << bit_offset;
+}
+
 
 /* quicksleep:  A simple function to create a small delay. Very inefficient use of computing resources,
    but very handy in some special cases.
@@ -279,4 +299,4 @@ void num32asc( char * s, int n )
   int i;
   for( i = 28; i >= 0; i -= 4 )
     *s++ = "0123456789ABCDEF"[ (n >> i) & 15 ];
-}
+}		

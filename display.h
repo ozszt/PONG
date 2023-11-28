@@ -19,6 +19,7 @@
 #define DISPLAY_TURN_OFF_VDD (PORTFSET = 0x40)
 #define DISPLAY_TURN_OFF_VBAT (PORTFSET = 0x20)
 
+
 /* Declare display-related functions from display.c */
 void display_image(int x, const uint8_t *data);
 void display_init(void);
@@ -27,6 +28,9 @@ void display_update();
 uint8_t spi_send_recv(uint8_t data);
 void display_pixel(int x, int y);
 void display_clear(void);
+void display_clear_pixel(int x, int y);
+void display_clear_page(int page);
+void display_line(int x1,int z1, int y1);
 
 /* Declare bitmap array containing font */
 extern const uint8_t const font[128*8];

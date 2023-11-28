@@ -1,16 +1,22 @@
 /**
  *  gamelogic.
  *  Core logic of the ping pong game that is unrelated to the ChipKit UNO32 and other hardwares.
- * 
+ *  Modified by Seerat Yasir, Chloe Wabingga 2023-11-27
 */
 #include globalvars.h
 #define paddleHeight 8 
 
+<<<<<<< Updated upstream
 void multiplayerGame() {
     initGame();
     int pixel1 = 12;
     int pixel2 = 12;
 
+=======
+#include "gamelogic.h"
+
+void multiplayerGame(void) {
+>>>>>>> Stashed changes
     while(1) {
         // Pointers
 	    volatile char* btn1ptr = (volatile char*) &btn1;
@@ -35,9 +41,13 @@ void multiplayerGame() {
     }
 }
 
+<<<<<<< Updated upstream
 void singleplayerGame() {
     initGame();
     int pixel = 12; // or 11 --> basically position
+=======
+void singleplayerGame(void) {
+>>>>>>> Stashed changes
 	while(1) {	   
  	    volatile char* btn3ptr = (volatile char*) &btn3;
  	    volatile char* btn4ptr = (volatile char*) &btn4;

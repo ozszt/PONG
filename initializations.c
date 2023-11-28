@@ -36,16 +36,3 @@ void portsinit( void )
   interuptinit(); // For pause game
 }
 
-
-
-/*
-void oneplayerInit() {
-  PORTD &= 0b100100100000
-}
-*/
- 
-/*
-void multiplayerInit () {
-  PORTD &= 0b100111100000;
-}
-*/

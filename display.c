@@ -20,46 +20,6 @@ static uint8_t screenArray[128][4];
 
 }*/
 
-/* void displayStartScreen() {
-
-    loop = 1;
-    // Volatile pointer to player mode and difficulty. Following are defaults
-    gameMode = twoPlayer; 
-    difficulty = easy;
-
-    while(loop = 1) { // ensures that the buttons have a specific usage
-        // Display options play, mode, highscores and exit. 
-        // Om tid: display eventual moving backround
-        // If sound is on: music sign on the upper right. If not: cross over sound
-
-        // Navigate to right option (BTN4 increments count with 1, BTN3 with 1, count mod 3 gives option as 1, 2, 3 or 4 and is counted when select (BTN1) is pushed.  
-
-        // Inputs: SW4, all BTNs
-        // Output: LEDs flashing
-
-        if (option = 1) { 
-            playGame(gameMode, difficulty);
-        }
-        if (option = 2) { 
-            gameModes();
-        }
-        if (option = 3) { 
-            highScores();
-        }
-        if (option = 4) {
-            loop = 0;
-        }   
-    }
-}
-
-void displayMainscreen(){
-
-}*/
-
-/* Clear display to imitate a black offline screen */
-/*void displayEndingScreen() {
-
-}*/
 
 /**
  * display_pixel
@@ -86,6 +46,86 @@ void display_pixel(int x1,int y1){
 
 }
 
+/**
+ * display_clear
+ * Clears the entire display
+*/
+void display_clear(void) {
+	int page, column;
+	
+	for (page = 0; page < 4; page++)
+	{
+		for (column = 0; column < 128; column++) {
+			screenArray[column][page] = 0;
+		}
+	}
+}
+
+/** display_clear_pixel
+ * Display a single pixel on the specified coordinate (x,y).
+*/
+void display_clear_pixel(int x1, int y1){
+	/* Check if valid coordinates */
+    if(x1 <= 0 || x1 >= 128 || y1 <= 0 || y1 >= 32)
+        return;
+	
+	/* (1,1) is first row and first column, take 1 from x and y due to zero-indexing*/
+	int x = x1 - 1;
+	int y = y1 - 1;
+
+	/* Setting the byte in the correct row page-wise is aided by the remainder of y % 8 */
+	/* Example: y = 18 is the second row in page 3. (18 - 1) % 8 = 1. We need to shift the enable bit 1 spot to the left. */
+	int bit_offset = y % 8;                 
+
+	/* Get page number */
+    int page  = y / 8; 
+
+    /* Enable the correct bit in the array */
+    screenArray[x][page] &= 0x0 << bit_offset;
+}
+
+/**
+ * display_clear_page
+ * Clears all set pixels on the specified page.
+*/
+void display_clear_page(int page1) {
+	/* Check if valid number */
+	if (page1 > 4 || page1 <0)
+	{
+		return;
+	}
+	
+	int page = page1 - 1;
+	int column = 0;
+
+	for (column = 0; column < 128; column++) {
+		screenArray[column][page] = 0;
+	}
+	
+}
+
+/**
+ * display_line
+ * Displays a line of pixels from x1 to z1, on line y1
+*/
+void display_line(int x1,int z1, int y1){
+	/* Check if valid coordinates */
+    if(x1 > z1||x1 <= 0 || x1 >= 128|| z1 <= 0 || z1 >= 128 || y1 <= 0 || y1 >= 32)
+        return;
+	
+	int x = x1 - 1;
+	int z = z1 - 1;
+	int y = y1 - 1;
+
+	int bit_offset = y % 8;                 
+    int page  = y / 8; 
+
+    /* Enable the correct bit in the array */
+	for (x; x < z; x++)
+	{
+		screenArray[x][page] |= 0x1 << bit_offset;
+	}
+}
 
 /* quicksleep:  A simple function to create a small delay. Very inefficient use of computing resources,
    but very handy in some special cases.
@@ -94,7 +134,6 @@ void quicksleep(int cyc) {
 	int i;
 	for(i = cyc; i > 0; i--);
 }
-
 
 /**
  * Initialize the display
@@ -191,50 +230,12 @@ void display_string(int x, int y, char *s) {
 }
 	
 
-
-/**
- * 
- * Written by Fredrik Lundvall & Axel Isaksson
- * Comments by Chloe Wabingga
-*/
-/* void display_image(int x, const uint8_t *data) {
-	int i, j;
-	
-	for(i = 0; i < 4; i++) {
-		DISPLAY_CHANGE_TO_COMMAND_MODE;
-
-		spi_send_recv(0x22);
-		spi_send_recv(i);
-		
-		spi_send_recv(x & 0xF);
-		spi_send_recv(0x10 | ((x >> 4) & 0xF));
-		
-		DISPLAY_CHANGE_TO_DATA_MODE;
-		
-		for(j = 0; j < 32; j++)
-			spi_send_recv(~data[i*32 + j]);
-	}
-} */
-
 /* Interrupt Service Routine */
 void user_isr( void )
 {
   return;
 }
 
-/**
- * Code by Chloe Wabingga
-*/
-void display_clear(void) {
-	int page, column;
-	
-	for (page = 0; page < 4; page++)
-	{
-		for (column = 0; column < 128; column++) {
-			screenArray[column][page] = 0;
-		}
-	}
-}
 
 /**
  * 1 if pixel, 2 if string
@@ -279,4 +280,4 @@ void num32asc( char * s, int n )
   int i;
   for( i = 28; i >= 0; i -= 4 )
     *s++ = "0123456789ABCDEF"[ (n >> i) & 15 ];
-}
+}		

@@ -1,23 +1,29 @@
 /**
  *  gamelogic.
  *  Core logic of the ping pong game that is unrelated to the ChipKit UNO32 and other hardwares.
- *  Modified by Seerat Yasir, Chloe Wabingga 2023-11-27
+ *  Author: Seerat Yasir 
+ *  Modified by: Chloe Wabingga 
+ *  Last updated: 2023-11-27
 */
 #include globalvars.h
+#include gamelogic.h
 #define paddleHeight 8 
 
-<<<<<<< Updated upstream
-void multiplayerGame() {
+// Should a player score each time they hit the ball, or each time their opponent misses?
+// Should then the game be timed? Or max score? 
+
+/*
+Function for a multiplayer game. 
+*/
+void multiplayerGame(void) {
     initGame();
     int pixel1 = 12;
     int pixel2 = 12;
+    int player1score = 0;
+    int player2score = 0;
+    int endGame = 0;
 
-=======
-#include "gamelogic.h"
-
-void multiplayerGame(void) {
->>>>>>> Stashed changes
-    while(1) {
+    while(endGame == 0) {
         // Pointers
 	    volatile char* btn1ptr = (volatile char*) &btn1;
  	    volatile char* btn2ptr = (volatile char*) &btn2;
@@ -38,16 +44,24 @@ void multiplayerGame(void) {
         if (btn1ptr = 1) {
             pixel2 = moveRacket(2, 1, pixel2);
         }
+
+        // Check if ball has hit a racket
+        if(check_if_pixel_is_lit(ballxdirection, 127) == 1 && ballxdirection är inom 180 till 360 grader) {
+            player2score++;
+            updateScore(player1score, player2score);
+        } else if(check_if_pixel_is_lit(ballxdirection, 1) == 1 && ballxdirection är inom 0 till 180 grader) {
+            player1score++;
+            updateScore(player1score, player2score);
+        } else if(check_if_pixel_is_lit(ballxdirection, 127) == 0 && ballxdirection är inom 180 till 360 grader || 
+        check_if_pixel_is_lit(ballxdirection, 1) == 0 && ballxdirection är inom 0 till 180 grader) {
+            endGame = 1;    // end game if ball passes a racket
+        }
     }
 }
 
-<<<<<<< Updated upstream
-void singleplayerGame() {
+void singleplayerGame(void) {
     initGame();
     int pixel = 12; // or 11 --> basically position
-=======
-void singleplayerGame(void) {
->>>>>>> Stashed changes
 	while(1) {	   
  	    volatile char* btn3ptr = (volatile char*) &btn3;
  	    volatile char* btn4ptr = (volatile char*) &btn4;
@@ -78,30 +92,47 @@ int moveRacket(int racket, int direction, int startingPixel) {
     if(racket == 1) {
         if(direction == 1) {
             display_pixel(1, newStartingPixel);
-            remove_pixel(1, newStartingPixel-paddleHeight);
+            display_clear_pixel(1, newStartingPixel-paddleHeight);
         } else if(direction == -1) {
             remove_pixel(1, startingPixel);
-            display_pixel(1, newStartingPixel-paddleHeight);
+            display_clear_pixel(1, newStartingPixel-paddleHeight);
         }
     } else if(racket == 2) {
         if(direction == 1) {
-            display_pixel(128, newStartingPixel);
-            remove_pixel(128, newStartingPixel-paddleHeight);
+            display_pixel(127, newStartingPixel);
+            remove_pixel(127, newStartingPixel-paddleHeight);
         } else if(direction == -1) {
-            remove_pixel(128, startingPixel);
-            display_pixel(128, newStartingPixel-paddleHeight);
+            remove_pixel(127, startingPixel);
+            display_pixel(127, newStartingPixel-paddleHeight);
         }
     }
    return newStartingPixel;
 }
 
-void initGame(){
-    for (int y = 12; y <= paddleHeight; y++) {  // create paddles
-        display_pixel(1, y);
-        display_pixel(128, y);
-    }
+void initGame(void){
+
+    // create paddles
+    display_line(12, 20, 1);
+    display_line(12, 20, 127);
 
     // add score
+    display_string(63, 30, "0:0");
 
     // add ball
 }
+
+void updateScore(int player1score, int player2score) {
+    char scoreboard[3];
+    sprintf(scoreboard, "%d:%d", player1score, player2score);
+    
+    // make sure that : is always in the middle of the screen
+    if(player1score < 10) {
+        display_string(63, 30, scoreboard);
+    } else {
+        display_string(62, 30, scoreboard);
+    }
+    
+    display_update();
+}
+
+

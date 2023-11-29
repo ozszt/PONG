@@ -2,6 +2,10 @@
  * display.c
  *  Functions related to displaying on the basic I/O shield.
  *  Includes original code by Fredrik Lundeval and Axel Isaksson, see file COPYING
+ * 
+ * Authors: Chloe Wabingga, Seerat Yasir
+ * Last modified: 2023-11-29
+ *  
 */
 #include "display.h"
 #include <math.h>
@@ -43,7 +47,6 @@ void display_pixel(int x1,int y1){
 
     /* Enable the correct bit in the array */
     screenArray[x][page] |= 0x1 << bit_offset;
-
 }
 
 /**
@@ -101,7 +104,6 @@ void display_clear_page(int page1) {
 	for (column = 0; column < 128; column++) {
 		screenArray[column][page] = 0;
 	}
-	
 }
 
 /**
@@ -125,6 +127,27 @@ void display_line(int x1,int z1, int y1){
 	{
 		screenArray[x][page] |= 0x1 << bit_offset;
 	}
+}
+
+/**
+ * Checks if a pixel on position (x1, y1) is lit or not. 
+ * Returns 1 if lit, 0 if not lit. 
+*/
+int check_if_pixel_is_lit(int x1, int y1) {
+    // Check if valid coordinates
+    if (x1 <= 0 || x1 >= 128 || y1 <= 0 || y1 >= 32)
+        return 0; // Consider pixel not lit if coordinates are invalid
+
+    // Adjust coordinates due to zero-indexing
+    int x = x1 - 1;
+    int y = y1 - 1;
+
+    // Calculate page and bit offset
+    int bit_offset = y % 8;
+    int page = y / 8;
+
+    // Check if the corresponding bit is set in the screenArray
+    return (screenArray[x][page] >> bit_offset) & 0x1;
 }
 
 /* quicksleep:  A simple function to create a small delay. Very inefficient use of computing resources,

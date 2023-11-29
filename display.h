@@ -2,7 +2,7 @@
  *  display.h
  *  Header file for display.c
  *  Written by:
- *              Chloe Wabingga, 2023-11-22
+ *              Chloe Wabingga, Seerat Yasir 2023-11-29
  *  Includes original code by Fredrik Lundeval and Axel Isaksson, 2015
  *  See file COPYING
 */
@@ -31,6 +31,7 @@ void display_clear(void);
 void display_clear_pixel(int x, int y);
 void display_clear_page(int page);
 void display_line(int x1,int z1, int y1);
+int check_if_pixel_is_lit(int x1, int y1);
 
 /* Declare bitmap array containing font */
 extern const uint8_t const font[128*8];

@@ -65,12 +65,13 @@ void singleplayerGame(void) {
     //int pixel = 12; // or 11 --> basically position
 	while(1) {	   
 	    if (btn4() == 1) {
-	        moveRacket(1, 1);    // move racket an update pixel
+	        moveRacket(1,1);    // move racket an update pixel
             quicksleep(190000);
         }
-        /* if (btn3() == 1) {
-            moveRacket(1, -1, pixel);
-        } */
+        if (btn3() == 1) {
+            moveRacket(1, -1);
+            quicksleep(190000);
+        }
         
        // AIpredictNextMove();
     }
@@ -89,19 +90,12 @@ int moveRacket(int racket, int direction) {
     /* Player 1 */
     if(racket == 1) {
         /* Go up*/
-        if(direction == 1) {
+        if(direction == 1 && racket1_Y > 1) {
             racket1_up();
-/* 
-            display_pixel(1, newStartingPixel);
-            display_clear_pixel(1, newStartingPixel-RACKET_HEIGHT);
-            display_update(); */
         } 
         /* Go down */
-        else if(direction == -1) {
-            
-           // display_clear_pixel(1, startingPixel);
-            display_clear_pixel(1, newStartingPixel-RACKET_HEIGHT);
-            display_update();
+        else if(direction == -1 && (racket1_Y + RACKET_HEIGHT) < 32) {
+           racket1_down(); 
         }
     } 
     
@@ -123,6 +117,13 @@ int moveRacket(int racket, int direction) {
 void racket1_up(void){
     display_clear_pixel(racket1_X, racket1_Y + RACKET_HEIGHT);
     racket1_Y--;
+    display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
+    display_update();
+}
+
+void racket1_down(void){
+    display_clear_pixel(racket1_X, racket1_Y );
+    racket1_Y++;
     display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
     display_update();
 }

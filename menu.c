@@ -41,11 +41,9 @@ void displayStartScreen() {
 
 int navigateMainScreen(int* gameMode, int *difficulty) {
     int option = 0;  // Make option volatile
-    volatile char* btn1ptr = (volatile char*) &btn1;    // Select option
-    volatile char* btn4ptr = (volatile char*) &btn4;    // Navigate options
 
-    while (*btn1ptr == 0) {    
-        if (*btn4ptr == 1) {
+    while (btn1() == 0) {    
+        if (btn4() == 1) {
             option++;
             option = option % 3;
             display_clear();
@@ -62,6 +60,8 @@ int navigateMainScreen(int* gameMode, int *difficulty) {
         } else if (option == 2) {  
             display_string(10, 19, "__________");
         }
+        
+        display_update();
     }
     
     if (option == 0) {
@@ -82,11 +82,8 @@ int navigateMainScreen(int* gameMode, int *difficulty) {
 }
 
 void chooseMode(int* gameMode, int* difficulty) {
-    volatile char* btn1ptr = (volatile char*) &btn1;
-    volatile char* btn4ptr = (volatile char*) &btn4;
-
-    while (*btn1ptr == 0) {    
-        if (*btn4ptr == 1) {
+    while (btn1() == 0) {    
+        if (btn4() == 1) {
             (*gameMode)++;
             *gameMode = *gameMode % 2;
             display_clear();
@@ -101,13 +98,15 @@ void chooseMode(int* gameMode, int* difficulty) {
         } else if (*gameMode == 1) {  
             display_string(100, 19, "____________");
         }
+
+        display_update();
     } 
 
     delay(500);
-    *btn1ptr = 0; // force btn1 to be 0 so next loop can be executed
+    //btn1() = 0; // force btn1 to be 0 so next loop can be executed
 
-    while (*btn1ptr == 0) {    
-        if (*btn4ptr == 1) {
+    while (btn1() == 0) {    
+        if (btn4() == 1) {
             (*difficulty)++;
             *difficulty = *difficulty % 3; // May add more options
             display_clear();
@@ -125,6 +124,8 @@ void chooseMode(int* gameMode, int* difficulty) {
         } else if (*difficulty == 2) {
             display_string(100, 19, "____");                
         }
+
+        display_update();
     }
 }
 

@@ -5,9 +5,9 @@
  *  Modified by: Chloe Wabingga 
  *  Last updated: 2023-11-27
 */
-#include globalvars.h
-#include gamelogic.h
-#define paddleHeight 8 
+#include "globalvars.h"
+#include "gamelogic.h"
+
 
 // Should a player score each time they hit the ball, or each time their opponent misses?
 // Should then the game be timed? Or max score? 
@@ -15,7 +15,7 @@
 /*
 Function for a multiplayer game. 
 */
-void multiplayerGame(void) {
+/* void multiplayerGame(void) {
     initGame();
     int pixel1 = 12;
     int pixel2 = 12;
@@ -55,73 +55,99 @@ void multiplayerGame(void) {
         } else if(check_if_pixel_is_lit(ballxdirection, 127) == 0 && ballxdirection är inom 180 till 360 grader || 
         check_if_pixel_is_lit(ballxdirection, 1) == 0 && ballxdirection är inom 0 till 180 grader) {
             endGame = 1;    // end game if ball passes a racket
-        }
+        } 
     }
-}
+} */
+
 
 void singleplayerGame(void) {
-    initGame();
-    int pixel = 12; // or 11 --> basically position
+    init_game();
+    //int pixel = 12; // or 11 --> basically position
 	while(1) {	   
- 	    volatile char* btn3ptr = (volatile char*) &btn3;
- 	    volatile char* btn4ptr = (volatile char*) &btn4;
- 	    //volatile char* sw1ptr = (volatile char*) &sw1;
-	    //volatile char* sw4ptr = (volatile char*) &sw4;
-	
-	    if (btn4ptr = 1) {
-	        pixel = moveRacket(1, 1, pixel);    // move racket an update pixel
+	    if (btn4() == 1) {
+	        moveRacket(1, 1);    // move racket an update pixel
+            quicksleep(190000);
         }
-        if (btn3ptr = 1) {
-            pixel = moveRacket(1, -1, pixel);
-        }
+        /* if (btn3() == 1) {
+            moveRacket(1, -1, pixel);
+        } */
         
-        AIpredictNextMove();
+       // AIpredictNextMove();
     }
-}
+} 
 
 // -----> x and up as y
 // Remove a pixel instead of the whole screen.
 // direction is 1 or -1 for up and down
-int moveRacket(int racket, int direction, int startingPixel) {
-    int newStartingPixel = startingPixel + direction;
+int moveRacket(int racket, int direction) {
+    int newStartingPixel =  direction;
 
-    if(newStartingPixel == 25 || newStartingPixel == 0) {  // stops paddle from going out of range
-        return startingPixel;
+    if(newStartingPixel == 25 || newStartingPixel == 0) {  // stops racket from going out of range
+        return;
     }
 
+    /* Player 1 */
     if(racket == 1) {
+        /* Go up*/
         if(direction == 1) {
+            racket1_up();
+/* 
             display_pixel(1, newStartingPixel);
-            display_clear_pixel(1, newStartingPixel-paddleHeight);
-        } else if(direction == -1) {
-            remove_pixel(1, startingPixel);
-            display_clear_pixel(1, newStartingPixel-paddleHeight);
+            display_clear_pixel(1, newStartingPixel-RACKET_HEIGHT);
+            display_update(); */
+        } 
+        /* Go down */
+        else if(direction == -1) {
+            
+           // display_clear_pixel(1, startingPixel);
+            display_clear_pixel(1, newStartingPixel-RACKET_HEIGHT);
+            display_update();
         }
-    } else if(racket == 2) {
+    } 
+    
+    /* Player 2 */
+    else if(racket == 2) {
         if(direction == 1) {
             display_pixel(127, newStartingPixel);
-            remove_pixel(127, newStartingPixel-paddleHeight);
+            display_clear_pixel(127, newStartingPixel-RACKET_HEIGHT);
+            display_update();
         } else if(direction == -1) {
-            remove_pixel(127, startingPixel);
-            display_pixel(127, newStartingPixel-paddleHeight);
+            //display_clear_pixel(127, startingPixel);
+            display_pixel(127, newStartingPixel-RACKET_HEIGHT);
+            display_update();
         }
     }
    return newStartingPixel;
+} 
+
+void racket1_up(void){
+    display_clear_pixel(racket1_X, racket1_Y + RACKET_HEIGHT);
+    racket1_Y--;
+    display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
+    display_update();
 }
 
-void initGame(void){
+void init_game(void){
+    display_clear();
+    
+    // Racket starting values
+    racket1_X = 1;
+    racket1_Y = 11;
+    racket2_X = 127;
+    racket2_Y = 11;
 
-    // create paddles
-    display_line(12, 20, 1);
-    display_line(12, 20, 127);
+    display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
+    display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
 
-    // add score
-    display_string(63, 30, "0:0");
+    // Too big on the screen
+    //display_string(63, 30, "0:0");
 
     // add ball
+
+    display_update();
 }
 
-void updateScore(int player1score, int player2score) {
+/* void updateScore(int player1score, int player2score) {
     char scoreboard[3];
     sprintf(scoreboard, "%d:%d", player1score, player2score);
     
@@ -135,4 +161,4 @@ void updateScore(int player1score, int player2score) {
     display_update();
 }
 
-
+  */

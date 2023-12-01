@@ -111,21 +111,34 @@ void display_clear_page(int page1) {
  * Displays a line of pixels from x1 to z1, on line y1
 */
 void display_line(int x1,int z1, int y1){
-	/* Check if valid coordinates */
-    if(x1 > z1||x1 <= 0 || x1 >= 128|| z1 <= 0 || z1 >= 128 || y1 <= 0 || y1 >= 32)
-        return;
 	
-	int x = x1 - 1;
+	for (x1; x1 < z1 ; x1++)
+	{
+		display_pixel(x1,y1);
+	}
+
+	/* int x = x1 - 1;
 	int z = z1 - 1;
 	int y = y1 - 1;
 
 	int bit_offset = y % 8;                 
     int page  = y / 8; 
 
-    /* Enable the correct bit in the array */
 	for (x; x < z; x++)
 	{
 		screenArray[x][page] |= 0x1 << bit_offset;
+	} */
+}
+
+/**
+ * display_vertical
+ * Displays a vertical line from y1 to z1, on row x1
+*/
+void display_vertical(int y1,int z1, int x1){
+
+	for (y1; y1 < z1; y1++)
+	{
+		display_pixel(x1,y1);
 	}
 }
 

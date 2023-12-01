@@ -9,12 +9,23 @@
 #include <stdint.h> 
 #include <pic32mx.h>
 #include "globalvars.h"
-#include "display.h" 
 
+/* Change depending on difficulty?*/
+#define RACKET_HEIGHT 10
+
+/*Player 1*/
+int racket1_X;
+int racket1_Y;
+/* Player 2 or AI*/
+int racket2_X;
+int racket2_Y;
+
+void racket_init(void);
+void racket1_up(void);
 void multiplayerGame(void);
 void singleplayerGame(void);
-int moveRacket(int racket, int direction, int startingPixel);
-void initGame(void);
+int moveRacket(int racket, int direction);
+void init_game(void);
 void updateScore(int player1score, int player2score);
 
 #endif

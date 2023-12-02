@@ -50,6 +50,17 @@ void display_pixel(int x1,int y1){
 }
 
 /**
+ * Displays 2x2 ball with the top-right corner on (x,y)
+*/
+void display_ball(int x, int y){
+	display_pixel(x,y);
+	display_pixel(x+1,y);
+	display_pixel(x,y+1);
+	display_pixel(x+1,y+1);
+
+}
+
+/**
  * display_clear
  * Clears the entire display
 */

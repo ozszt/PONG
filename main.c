@@ -1,5 +1,6 @@
 #include <stdint.h> 
 #include <pic32mx.h>
+void *stdin, *stdout, *stderr;
 
 /**
  * Should include initialization of buttons, clocks, timers etc....

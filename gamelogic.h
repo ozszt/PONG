@@ -8,6 +8,7 @@
 #define GAMELOGIC_H
 #include <stdint.h> 
 #include <pic32mx.h>
+#include <stdio.h>
 #include "globalvars.h"
 
 /* Change depending on difficulty?*/
@@ -23,11 +24,12 @@ int racket2_Y;
 void racket_init(void);
 void racket1_up(void);
 void racket1_down(void);
-void multiplayerGame(void);
-void singleplayerGame(void);
-int moveRacket(int racket, int direction);
+void multiplayergame(void);
+void singleplayergame(void);
+void move_racket(int racket, int direction);
 void init_game(void);
-void updateScore(int player1score, int player2score);
+void ball_start(void);
+void update_score(int player1score, int player2score);
 
 #endif
 

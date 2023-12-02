@@ -3,10 +3,12 @@
  *  Core logic of the ping pong game that is unrelated to the ChipKit UNO32 and other hardwares.
  *  Author: Seerat Yasir 
  *  Modified by: Chloe Wabingga 
- *  Last updated: 2023-11-27
+ *  Last updated: 2023-12-01
 */
 #include "globalvars.h"
 #include "gamelogic.h"
+
+
 
 
 // Should a player score each time they hit the ball, or each time their opponent misses?
@@ -15,8 +17,8 @@
 /*
 Function for a multiplayer game. 
 */
-/* void multiplayerGame(void) {
-    initGame();
+void multiplayergame(void) {
+    init_game();
     int pixel1 = 12;
     int pixel2 = 12;
     int player1score = 0;
@@ -24,28 +26,28 @@ Function for a multiplayer game.
     int endGame = 0;
 
     while(endGame == 0) {
-        // Pointers
-	    volatile char* btn1ptr = (volatile char*) &btn1;
- 	    volatile char* btn2ptr = (volatile char*) &btn2;
- 	    volatile char* btn3ptr = (volatile char*) &btn3;
- 	    volatile char* btn4ptr = (volatile char*) &btn4;
- 	    //volatile char* sw1ptr = (volatile char*) &sw1;
-	    //volatile char* sw4ptr = (volatile char*) &sw4;
-	
-	    if (btn4ptr = 1) {
-	        pixel1 = moveRacket(1, 1, pixel1);
+        
+        /* Player 1*/
+	    if (btn4() == 1) {
+	        move_racket(1, 1);
+            quicksleep(190000);
         }
-        if (btn3ptr = 1) {
-            pixel1 = moveRacket(1, -1, pixel1);
-        }
-        if (btn2ptr = 1) {
-            pixel2 = moveRacket(2, -1, pixel2);
-        }
-        if (btn1ptr = 1) {
-            pixel2 = moveRacket(2, 1, pixel2);
+        if (btn3() == 1) {
+            move_racket(1, -1);
+            quicksleep(190000);
         }
 
-        // Check if ball has hit a racket
+        /* Player 2*/
+        if (btn2() == 1) {
+            move_racket(2, 1);
+            quicksleep(190000);
+        }
+        if (btn1() == 1) {
+            move_racket(2, -1);
+            quicksleep(190000); 
+        }
+
+        /* // Check if ball has hit a racket
         if(check_if_pixel_is_lit(ballxdirection, 127) == 1 && ballxdirection är inom 180 till 360 grader) {
             player2score++;
             updateScore(player1score, player2score);
@@ -55,21 +57,21 @@ Function for a multiplayer game.
         } else if(check_if_pixel_is_lit(ballxdirection, 127) == 0 && ballxdirection är inom 180 till 360 grader || 
         check_if_pixel_is_lit(ballxdirection, 1) == 0 && ballxdirection är inom 0 till 180 grader) {
             endGame = 1;    // end game if ball passes a racket
-        } 
+        }   */
     }
-} */
+} 
+ 
 
-
-void singleplayerGame(void) {
+void singleplayergame(void) {
     init_game();
     //int pixel = 12; // or 11 --> basically position
 	while(1) {	   
 	    if (btn4() == 1) {
-	        moveRacket(1,1);    // move racket an update pixel
+	        move_racket(1,1);    // move racket an update pixel
             quicksleep(190000);
         }
         if (btn3() == 1) {
-            moveRacket(1, -1);
+            move_racket(1, -1);
             quicksleep(190000);
         }
         
@@ -80,53 +82,76 @@ void singleplayerGame(void) {
 // -----> x and up as y
 // Remove a pixel instead of the whole screen.
 // direction is 1 or -1 for up and down
-int moveRacket(int racket, int direction) {
-    int newStartingPixel =  direction;
+void move_racket(int racket, int direction) {
+    int x, y, full_racket;
 
-    if(newStartingPixel == 25 || newStartingPixel == 0) {  // stops racket from going out of range
-        return;
-    }
-
-    /* Player 1 */
-    if(racket == 1) {
-        /* Go up*/
-        if(direction == 1 && racket1_Y > 1) {
-            racket1_up();
-        } 
-        /* Go down */
-        else if(direction == -1 && (racket1_Y + RACKET_HEIGHT) < 32) {
-           racket1_down(); 
+    /* Move racket up by one pixel*/
+    if (direction == 1)
+    {
+        /* Left racket */
+        if (racket == 1 && racket1_Y > 1 )
+        {
+            x = racket1_X;
+            y = racket1_Y;
+            full_racket = racket1_Y + RACKET_HEIGHT;
+            racket1_Y--;
         }
-    } 
+
+        /* Right racket*/
+        else if (racket == 2 && racket2_Y > 1)
+        {
+            x = racket2_X;
+            y = racket2_Y;
+            full_racket = racket2_Y + RACKET_HEIGHT;
+            racket2_Y--;
+        }
+
+        display_clear_pixel(x, full_racket);
+        display_vertical(y - 1, full_racket - 1, x);
+        display_update();
+    }
     
-    /* Player 2 */
-    else if(racket == 2) {
-        if(direction == 1) {
-            display_pixel(127, newStartingPixel);
-            display_clear_pixel(127, newStartingPixel-RACKET_HEIGHT);
-            display_update();
-        } else if(direction == -1) {
-            //display_clear_pixel(127, startingPixel);
-            display_pixel(127, newStartingPixel-RACKET_HEIGHT);
+    /* Move racket down by one pixel */
+    if (direction == -1 )
+    {
+        if (racket == 1)
+        {
+            x = racket1_X;
+            y = racket1_Y;
+            full_racket = racket1_Y + RACKET_HEIGHT;
+            racket1_Y++;
+        }
+        /* Right racket*/
+        else if (racket == 2)
+        {
+            x = racket2_X;
+            y = racket2_Y;
+            full_racket = racket2_Y + RACKET_HEIGHT;
+            racket2_Y++;
+        }
+
+        if (y + RACKET_HEIGHT < 32)
+        {
+        
+            display_clear_pixel(x, y);
+            display_vertical(y + 1, full_racket + 1, x);
             display_update();
         }
+    
+        
     }
-   return newStartingPixel;
+    
 } 
 
-void racket1_up(void){
-    display_clear_pixel(racket1_X, racket1_Y + RACKET_HEIGHT);
-    racket1_Y--;
-    display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
-    display_update();
+/* Send the ball in a straight line to a randomly chosen player*/
+void ball_start(void){
+    //srand(time(NULL));
+    int random_player;
+    random_player = rand() % 2;
+    
+
 }
 
-void racket1_down(void){
-    display_clear_pixel(racket1_X, racket1_Y );
-    racket1_Y++;
-    display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
-    display_update();
-}
 
 void init_game(void){
     display_clear();
@@ -143,7 +168,10 @@ void init_game(void){
     // Too big on the screen
     //display_string(63, 30, "0:0");
 
-    // add ball
+    // Display a countdown to start before displaying ball?
+
+    display_ball(64,16);
+    ball_start();
 
     display_update();
 }
@@ -163,3 +191,7 @@ void init_game(void){
 }
 
   */
+
+
+
+/* Helper methods, taken from */

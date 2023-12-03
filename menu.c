@@ -1,6 +1,8 @@
-/***
- * menu.c
+/**
  * Functions related to displaying and choosing from menu screens.
+ * 
+ * Author: Seerat Yasir
+ * Last edited: 30-11-2023
  *  
 */
 

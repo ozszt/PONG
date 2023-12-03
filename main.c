@@ -65,20 +65,12 @@ void init_mcu(void)
 
 int main(void) {
 
-
 	init_mcu();
 	
 	display_init();
-	/* display_string(0, "KTH/ICT lab");
-	display_string(1, "in Computer");
-	display_string(2, "Engineering");
-	display_string(3, "Welcome!"); */ 
-	display_pixel(1,1);
 	display_update();
 	
-	//display_image(96, icon); 
-	
-	//portsinit();
+	portsinit();
 
 	/*while( 1 )
 	{

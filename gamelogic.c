@@ -9,8 +9,6 @@
 #include "gamelogic.h"
 
 
-
-
 // Should a player score each time they hit the ball, or each time their opponent misses?
 // Should then the game be timed? Or max score? 
 
@@ -19,8 +17,6 @@ Function for a multiplayer game.
 */
 void multiplayergame(void) {
     init_game();
-    int pixel1 = 12;
-    int pixel2 = 12;
     int player1score = 0;
     int player2score = 0;
     int endGame = 0;
@@ -80,7 +76,6 @@ void singleplayergame(void) {
 } 
 
 // -----> x and up as y
-// Remove a pixel instead of the whole screen.
 // direction is 1 or -1 for up and down
 void move_racket(int racket, int direction) {
     int x, y, full_racket;
@@ -132,17 +127,12 @@ void move_racket(int racket, int direction) {
 
         if (y + RACKET_HEIGHT < 32)
         {
-        
             display_clear_pixel(x, y);
             display_vertical(y + 1, full_racket + 1, x);
             display_update();
-        }
-    
-        
+        }   
     }
-    
 } 
-
 
 void init_game(void){
     display_clear();
@@ -156,7 +146,7 @@ void init_game(void){
     display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
 
-    // Too big on the screen
+    //Too big on the screen
     //display_string(63, 30, "0:0");
 
     // Display a countdown to start before displaying ball?
@@ -164,7 +154,71 @@ void init_game(void){
     display_ball(64,16);
     ball_start();
 
+    // ball starting speed
+
     display_update();
+}
+
+int ball_move(void) {
+    int x, y, speed_x, speed_y;
+
+    /* If a paddle is hit, increment speed with 1,5 in positive or negative x-direction */  
+
+    /* ball hits left racket */
+    if (x == 2) {   
+        if (check_if_pixel_is_lit(1, y) == 1) { 
+            speed_x *= 1.5;
+            // Y direction is constant if the middle of the racket is hit?
+            if (racket_pixel(1, y) == 3 || racket_pixel(1, y) == 4) {   // borde vara else
+                speed_y = speed_y;
+            }
+        } else { 
+            /* player 1 misses ball and player 2/ AI wins */
+            return 2; 
+        } 
+    } 
+    /* ball hits right racket */
+    if (x == 126) { 
+        if (check_if_pixel_is_lit(127, y) == 1) {
+            speed_x *= -1.5;
+        } else {    
+            /* player 2 misses ball and player 1 wins */
+            return 1; 
+        }
+    }
+
+    /* Ball hits upper or lower wall */
+    if (y == 1 || y == 31) { 
+        speed_y *= -1;
+    }
+
+    /* New ball coordinates */    
+    x += speed_x;
+    y += speed_y;
+
+    display_ball(x,y);
+}
+
+/* 
+* Function to get what position of the racket a ball hits. 
+* Returns the position as an int
+* Note: Position is zero indexed, so the edges of the rackets are 
+* 0 and 7 (if racket size is 8).
+*/
+int racket_pixel(int racket, int y_ball) {  
+    if(racket == 1) {
+        for(int pixel = racket1_Y; pixel <= racket1_Y + RACKET_HEIGHT; pixel++) {
+            if (pixel == y_ball) {
+                return pixel-racket1_Y; // Thus we get what pixel on the racket the ball hits
+            }
+        }
+    } else if(racket == 2) {
+        for(int pixel = racket2_Y; pixel <= racket2_Y + RACKET_HEIGHT; pixel++) {
+            if (pixel == y_ball) {
+                return pixel-racket2_Y; 
+            }
+        }
+    } 
 }
 
 /* void updateScore(int player1score, int player2score) {
@@ -182,7 +236,5 @@ void init_game(void){
 }
 
   */
-
-
 
 /* Helper methods, taken from */

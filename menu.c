@@ -8,20 +8,6 @@
 
 #include "menuHeader.h"
 
-// -------------------------------
-
-
-// Put this code in relevant section
-void playGame(int* gameMode, int* difficulty) {
-    if (*gameMode == 0) {
-        singleplayerGame(*difficulty);
-    } else if (*gameMode == 1) {
-        multiplayerGame();
-    }
-}
-
-
-//-----------------------------------
 volatile int playGame = 0;
 volatile int gameMode = 1; // 0 = singleplayer (vs AI), 1 = multiplayer 
 volatile int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
@@ -134,6 +120,5 @@ void chooseMode(int* gameMode, int* difficulty) {
 /* Clear display to imitate a black offline screen */
 void displayEndScreen() {
     display_clear();
-    display_update();
 }
 

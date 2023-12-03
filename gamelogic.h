@@ -14,21 +14,34 @@
 /* Change depending on difficulty?*/
 #define RACKET_HEIGHT 10
 
-/*Player 1*/
+/* Player 1 */
 int racket1_X;
 int racket1_Y;
 /* Player 2 or AI*/
 int racket2_X;
 int racket2_Y;
 
-void racket_init(void);
-void racket1_up(void);
-void racket1_down(void);
+/* Ball koordinates */
+int ball_X;
+int ball_Y;
+/* Ball speed */
+int speed_X;
+int speed_Y;
+
+/* Scores */
+int player1score;
+int player2score;
+
+void playGame(int* gameMode, int* difficulty);
+void init_game(void);
 void multiplayergame(void);
 void singleplayergame(void);
+/* Direction 1 for up, -1 for down */
 void move_racket(int racket, int direction);
-void init_game(void);
-void ball_start(void);
+/* Returns 0 if ball is in game, 1 if player 2 misses and 2 if player 1 misses ball */
+int ball_move(void);
+/* Helper method to figure out ball_Y movement after hitting the walls or a racket */
+float speedYUpdate(int racket);
 void update_score(int player1score, int player2score);
 
 #endif

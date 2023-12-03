@@ -15,51 +15,50 @@ void endGameMultiplayer(int player, int score) {
     sprintf(winnerText, "Player %d won!", player);  // sprintf stores string (and ints) on a char array. 
     sprintf(scoreToDisplay, "Score: %d", score);
 
-    delay(300);
-    display_string(x, 8, "Game over!");
-    delay(500); // or quicksleep(500);
+    display_string(13, 16, "Game over!"); // Adjust so it is displayed in the middle
+    quicksleep(190000);
     display_clear();
-    delay(300);
+    
+    quicksleep(190000);
+    display_string(13, 8, winnerText);
+    quicksleep(190000);
+    display_string(13, 16, scoreToDisplay);
 
-    display_string(x, 8, winnerText);
-    delay(200);
-    display_string(x, 16, scoreToDisplay);
-    delay(1500);
+    quicksleep(190000);
     display_clear();
-
     checkHighScore(score);
 }
 
-
 void endGameSingleplayer(char winner, int score) {
-    delay(300);
-    display_string(x, 8, "Game over!");
-    delay(500); // or quicksleep(500);
+    display_string(13, 8, "Game over!"); // Adjust so it is displayed in the middle
+    quicksleep(190000);
     display_clear();
-    delay(300);
-
+    quicksleep(190000);
+    
     if (strcmp(winner, "player") == 0) { // i.e. if winner == "player"
-        display_string(x, 8, "Congratulations, you won against the AI!"); 
-        delay(200);
-        display_string(x, 16, "Score: ");
+        display_string(5, 8, "Congratulations, you won against the AI!"); 
     } else {
-        display_string(x, y, "You lost :("); 
+        display_string(13, 8, "You lost :("); 
     }
 
-    delay(1500);
-    display_clear();
+    quicksleep(190000);
+    display_string(13, 16, "Score: ");
 
+    quicksleep(190000);
+    display_clear();
     checkHighScore(score);
 }
 
 
 void checkHighScore(int score) {
-    delay(500);
+    quicksleep(190000);
 
     if(score > highScoreList[9]) {
-        display_string(x, y, "Congratulations! You set a new high score!");
-        delay(300);
-        display_string(x, y, "Enter your initials: ");
+        display_string(5, 16, "Congratulations! You set a new high score!");
+        quicksleep(190000);
+        display_clear();
+        quicksleep(190000);
+        display_string(5, 8, "Enter your initials: ");
         
         // Get input for initials. Will change.
         char initials[3]; // Set size to how many chars we want

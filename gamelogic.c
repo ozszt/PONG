@@ -143,15 +143,6 @@ void move_racket(int racket, int direction) {
     
 } 
 
-/* Send the ball in a straight line to a randomly chosen player*/
-void ball_start(void){
-    //srand(time(NULL));
-    int random_player;
-    random_player = rand() % 2;
-    
-
-}
-
 
 void init_game(void){
     display_clear();

@@ -19,6 +19,21 @@ int btn4(void);
 int sw1(void);
 int sw4(void);
 
+/* Player structure */
+struct player
+{
+    int score;
+    char name;
+};
+
+// Create player variables
+struct player player1;
+struct player player2;
+struct player winner;
+
+
+
+
 //void interruptinit(void)
 
 #endif  

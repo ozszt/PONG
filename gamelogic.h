@@ -48,6 +48,7 @@ int max(int a, int b);
 
 /* Following functions are made with the help of ChatGPT */
 float atan2(float y, float x);
+float atan(float x);
 int factorial(int n);
 float power(float base, int exponent);
 float sin(float x);

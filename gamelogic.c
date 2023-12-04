@@ -249,6 +249,20 @@ float atan2(float y, float x) {
 }
 
 /* Created with ChatGPT */
+float atan(float x) {
+    const int terms = 10; // Number of terms in the Taylor series
+    float result = 0.0;
+    int n;
+    for (n = 0; n < terms; ++n) {
+        float term = (n % 2 == 0 ? 1.0 : -1.0) * (1.0 / (2 * n + 1)) * power_custom(x, 2 * n + 1);
+        result += term;
+    }
+
+    return result;
+}
+
+
+/* Created with ChatGPT */
 int factorial(int n) {
     if (n == 0 || n == 1) {
         return 1.0;
@@ -260,7 +274,8 @@ int factorial(int n) {
 /* Created with ChatGPT */
 float power(float base, int exponent) {
     float result = 1.0;
-    for (int i = 0; i < exponent; ++i) {
+    int i;
+    for (i = 0; i < exponent; ++i) {
         result *= base;
     }
     return result;
@@ -270,8 +285,8 @@ float power(float base, int exponent) {
 float sin(float x) {
     const int terms = 10; // Number of terms in the Taylor series
     float result = 0.0;
-
-    for (int n = 0; n < terms; ++n) {
+    int n;
+    for (n = 0; n < terms; ++n) {
         float term = power(-1, n) * power(x, 2 * n + 1) / factorial(2 * n + 1);
         result += term;
     }

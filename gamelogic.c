@@ -42,7 +42,7 @@ void init_game(){
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
     display_ball(ball_X, ball_Y);
 
-    display_string(62, 1, "0:0"); // Still too big on the screen?
+    updateScore();
 
     // Countdown before starting?
 }
@@ -294,8 +294,8 @@ void updateScore(void) {
     sprintf(scoreboard, "%d:%d", player1score, player2score);
     /* make sure that : is always in the middle of the screen */
     if(player1score < 10) {
-        display_string(63, 1, scoreboard);
-    } else {
         display_string(62, 1, scoreboard);
+    } else {
+        display_string(61, 1, scoreboard);
     }
 }

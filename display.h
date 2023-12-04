@@ -34,6 +34,7 @@ void display_clear_page(int page);
 void display_line(int x1,int z1, int y1);
 void display_vertical(int x1,int z1, int y1);
 void display_ball(int x, int y);
+void clear_ball(int x, int y);
 int check_if_pixel_is_lit(int x1, int y1);
 
 /* Declare bitmap array containing font */

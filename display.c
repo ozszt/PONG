@@ -137,7 +137,7 @@ void display_string(int x, int y, char *s) {
  * display_pixel - Helper method
  * BUG: can only go up to y = 31, x = 127
 */
-void display_pixel(int x1,int y1){
+void display_pixel(int x1, int y1){
 	/* Check if valid coordinates */
     if(x1 <= 0 || x1 >= 128 || y1 <= 0 || y1 >= 32)
         return;
@@ -167,6 +167,13 @@ void display_ball(int x, int y){
 	display_pixel(x+1,y+1);
 
 	display_update();
+}
+
+void clear_ball(int x, int y) {
+	display_clear_pixel(x,y);
+	display_clear_pixel(x+1,y);
+	display_clear_pixel(x,y+1);
+	display_clear_pixel(x+1,y+1);
 }
 
 /**

@@ -44,5 +44,13 @@ int ball_move(void);
 float speedYUpdate(int racket);
 void update_score(int player1score, int player2score);
 
+int max(int a, int b);
+
+/* Following functions are made with the help of ChatGPT */
+float atan2(float y, float x);
+int factorial(int n);
+float power(float base, int exponent);
+float sin(float x);
+
 #endif
 

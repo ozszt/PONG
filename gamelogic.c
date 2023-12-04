@@ -88,7 +88,7 @@ void multiplayergame(void) {
     quicksleep(10000);
     endGameMultiplayer(winner, highestScore);
 } 
- 
+
 void singleplayergame(int difficulty) {
     init_game();
 
@@ -156,8 +156,8 @@ void move_racket(int racket, int direction) {
  */
 int ball_move(void) {
     /* If a paddle is hit, increment speed with 1,5 in positive or negative x-direction */  
-
     /* ball hits left racket */
+    clear_ball(ball_X, ball_Y);
     if (ball_X == 2) {   
         if (check_if_pixel_is_lit(1, ball_Y) == 1) { 
             speed_X *= 1.5;
@@ -209,14 +209,79 @@ float speedYUpdate(int racket) {
     float modifiedAngle = trajectoryAngle * reflectionFactor;
 
     // Update speed_Y based on the modified angle
-    return sin(modifiedAngle);
+    return (int) sin(modifiedAngle);
+}
+
+/* Math helper functions */
+int max(int a, int b) {
+    if(a >= b) {
+        return a;
+    } else if (a < b) {
+        return b;
+    }
+}
+
+/* Created with chatgpt */
+float atan2(float y, float x) {
+    // Constants
+    const float PI = 3.14159265358979323846;
+    const float EPSILON = 1.0e-10;
+
+    // Handle special cases
+    if (x > 0) {
+        return atan(y / x);
+    } else if (x < 0) {
+        if (y >= 0) {
+            return atan(y / x) + PI;
+        } else {
+            return atan(y / x) - PI;
+        }
+    } else { // x == 0
+        if (y > 0) {
+            return PI / 2.0;
+        } else if (y < 0) {
+            return -PI / 2.0;
+        } else { // x == 0 and y == 0
+            // Undefined, return NaN or any suitable value for your application
+            return 0.0 / 0.0;
+        }
+    }
+}
+
+/* Created with ChatGPT */
+int factorial(int n) {
+    if (n == 0 || n == 1) {
+        return 1.0;
+    } else {
+        return n * factorial(n - 1);
+    }
+}
+
+/* Created with ChatGPT */
+float power(float base, int exponent) {
+    float result = 1.0;
+    for (int i = 0; i < exponent; ++i) {
+        result *= base;
+    }
+    return result;
+}
+
+/* Created with ChatGPT */
+float sin(float x) {
+    const int terms = 10; // Number of terms in the Taylor series
+    float result = 0.0;
+
+    for (int n = 0; n < terms; ++n) {
+        float term = power(-1, n) * power(x, 2 * n + 1) / factorial(2 * n + 1);
+        result += term;
+    }
+    return result;
 }
 
 // Kolla om den funkar nu. Om inte kanske vi måste skapa en funktion som hanterar att displaya ints 
 void updateScore(void) {
     char scoreboard[3];
     sprintf(scoreboard, "%d:%d", player1score, player2score);
-    
     /* make sure that : is always in the middle of the screen */
     if(player1score < 10) {
         display_string(63, 1, scoreboard);

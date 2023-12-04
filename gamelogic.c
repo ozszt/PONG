@@ -29,12 +29,12 @@ void init_game(){
     // Racket starting values
     racket1_X = 1;
     racket1_Y = 11;
-    racket2_X = 127;
+    racket2_X = 128;
     racket2_Y = 11;
 
     // Ball starting values - zero indexed
-    ball_X = 63;
-    ball_Y = 15;
+    ball_X = 64;
+    ball_Y = 16;
     speed_X = 1;
     speed_Y = 0; // Ball goes straight in the beginning
 
@@ -42,8 +42,7 @@ void init_game(){
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
     display_ball(ball_X, ball_Y);
 
-    display_string(63, 1, "0:0"); // Still too big on the screen?
-
+    display_string(62, 1, "0:0"); // Still too big on the screen?
 
     // Countdown before starting?
 }
@@ -59,27 +58,23 @@ void multiplayergame(void) {
 
     while(winner == 0) {
         winner = ball_move();    // Returns 0 if ball is still in game
-        
         /* Player 1*/
-	    if (btn4() == 1) {
-	        move_racket(1, 1);
-            quicksleep(190000); // remove?
+        if (btn4() == 1) {
+            move_racket(1, 1);
         }
-        if (btn3() == 1) {
+        else if (btn3() == 1) {
             move_racket(1, -1);
-            quicksleep(190000);
         }
-
         /* Player 2*/
-        if (btn2() == 1) {
+        else if (btn2() == 1) {
             move_racket(2, 1);
-            quicksleep(190000);
         }
-        if (btn1() == 1) {
+        else if (btn1() == 1) {
             move_racket(2, -1);
-            quicksleep(190000); 
         }
-    }
+        delay(5);
+    }   
+}
 
     // Because each player gets 1 point each hit. May be changed if scoring is done in other ways.
     //int highestScore = max(player1score, player2score); 
@@ -88,13 +83,14 @@ void multiplayergame(void) {
     //endGameMultiplayer(winner, highestScore);
 } 
 
+
 void singleplayergame(int difficulty) {
     init_game();
 
     //int pixel = 12; // or 11 --> basically position
 	while(1) {	   
 	    if (btn4() == 1) {
-	        move_racket(1, 1);    // move racket an update pixel
+	        move_racket(1, 1);    // move racket and update pixel
             quicksleep(190000);
         }
         if (btn3() == 1) {
@@ -113,7 +109,7 @@ void move_racket(int racket, int direction) {
     int x, y, end_of_racket;
 
     /* Left racket */
-    if (racket == 1 && racket1_Y >= 0 && racket1_Y < 32-RACKET_HEIGHT) { // make sure racket is in bound        
+    if (racket == 1 && racket1_Y > 0 && racket1_Y < 32-RACKET_HEIGHT) { // make sure racket is in bound        
         x = racket1_X; // x constant
         y = racket1_Y; // Save last racket y value
 
@@ -170,7 +166,7 @@ int ball_move(void) {
     } 
     /* ball hits right racket */
     if (ball_X == 126) { 
-        if (check_if_pixel_is_lit(127, ball_Y) == 1) {
+        if (check_if_pixel_is_lit(128, ball_Y) == 1) {
             speed_X *= -1.5;
             speed_Y = speedYUpdate(2);
             player2score++;
@@ -182,7 +178,7 @@ int ball_move(void) {
     }
 
     /* Ball hits upper or lower wall - it will bounce/mirror movement */
-    if (ball_Y == 1 || ball_Y == 31) { 
+    if (ball_Y == 1 || ball_Y == 32) { 
         speed_Y *= -1;
     }
 

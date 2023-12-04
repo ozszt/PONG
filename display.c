@@ -170,10 +170,12 @@ void display_ball(int x, int y){
 }
 
 void clear_ball(int x, int y) {
-	display_clear_pixel(x,y);
-	display_clear_pixel(x+1,y);
-	display_clear_pixel(x,y+1);
-	display_clear_pixel(x+1,y+1);
+	if(x > 1 && x < 127) { // Because ball is 2 pixel wide
+		display_clear_pixel(x,y);
+		display_clear_pixel(x+1,y);
+		display_clear_pixel(x,y+1);
+		display_clear_pixel(x+1,y+1);
+	}
 }
 
 /**

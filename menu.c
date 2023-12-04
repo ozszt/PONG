@@ -14,7 +14,7 @@ int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
 
 // Need to add BTN2 for back?
 void displayStartScreen() {
-    while (playGame == 0) {  // Loop made to support going back to menu and between options play, mode and highscore
+    while (startGame == 0) {  // Loop made to support going back to menu and between options play, mode and highscore
         startGame = navigateMainScreen(gameMode, difficulty);
         // if the play option is chosen, navigate returns 1 and we start playing the game.
     }
@@ -25,7 +25,6 @@ void displayStartScreen() {
 
 int navigateMainScreen(int gameMode, int difficulty) {
     int option = 0;  
-
 
     while (btn1() == 0) {    
         if (btn4() == 1) {

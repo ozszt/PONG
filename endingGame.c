@@ -6,8 +6,8 @@
 
 // Om inte det går att konvertera int till string, ändra till två strings o välj mellan de.
 // Function to change int to String: ITOA (score, array, base)
-
-//#include "endingGameHeader.h"
+/* 
+#include "endingGameHeader.h"
 
 void endGameMultiplayer(int player, int score) {
     char winnerText[50];
@@ -87,7 +87,7 @@ void setHighScore(char initials[3], int score){
     }
 
     highScoreList[index] = score; // Set new highscore
-}
+} */
 
 /*
 Note: Right now, we are not working with an array of pointers. 

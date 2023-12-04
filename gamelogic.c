@@ -9,7 +9,6 @@
 #include "globalvars.h"
 #include "gamelogic.h"
 
-
 // Difficulty: 0 = easy, 1 = medium, 2 = hard
 
 // Should a player score each time they hit the ball, or each time their opponent misses?
@@ -18,9 +17,9 @@
 // Called from menu.c
 void playGame(int gameMode, int difficulty) {
     if (gameMode == 0) {
-        singleplayerGame(difficulty);
+        //singleplayerGame(difficulty);
     } else if (gameMode == 1) {
-        multiplayerGame();
+        multiplayergame();
     }
 }
 
@@ -59,7 +58,7 @@ void multiplayergame(void) {
     init_game();
 
     while(winner == 0) {
-        winner = ball_move;    // Returns 0 if ball is still in game
+        winner = ball_move();    // Returns 0 if ball is still in game
         
         /* Player 1*/
 	    if (btn4() == 1) {
@@ -83,10 +82,10 @@ void multiplayergame(void) {
     }
 
     // Because each player gets 1 point each hit. May be changed if scoring is done in other ways.
-    int highestScore = max(player1score, player2score); 
+    //int highestScore = max(player1score, player2score); 
     display_clear();
     quicksleep(10000);
-    endGameMultiplayer(winner, highestScore);
+    //endGameMultiplayer(winner, highestScore);
 } 
 
 void singleplayergame(int difficulty) {
@@ -254,7 +253,7 @@ float atan(float x) {
     float result = 0.0;
     int n;
     for (n = 0; n < terms; ++n) {
-        float term = (n % 2 == 0 ? 1.0 : -1.0) * (1.0 / (2 * n + 1)) * power_custom(x, 2 * n + 1);
+        float term = (n % 2 == 0 ? 1.0 : -1.0) * (1.0 / (2 * n + 1)) * power(x, 2 * n + 1);
         result += term;
     }
 

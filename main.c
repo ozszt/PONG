@@ -66,11 +66,10 @@ void init_mcu(void)
 int main(void) {
 
 	init_mcu();
-	
 	display_init();
 	display_update();
-	
 	portsinit();
+    navigateMainScreen();
 
 	/*while( 1 )
 	{

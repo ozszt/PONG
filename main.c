@@ -69,5 +69,5 @@ int main(void) {
 	display_update();
 	portsinit();
 
-    navigateMainScreen(); // To play game
+    navigateMainScreen(); 
 }

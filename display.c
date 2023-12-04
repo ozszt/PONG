@@ -224,7 +224,7 @@ void display_clear_pixel(int x1, int y1){
 */
 void display_clear_page(int page1) {
 	/* Check if valid number */
-	if (page1 > 4 || page1 <0)
+	if (page1 > 4 || page1 < 0)
 	{
 		return;
 	}
@@ -233,6 +233,21 @@ void display_clear_page(int page1) {
 	int column = 0;
 
 	for (column = 0; column < 128; column++) {
+		screenArray[column][page] = 0;
+	}
+	display_update();
+}
+
+/**
+ * clear_scoreboard
+ * Clears score_board in gamelogic.c
+ * Takes from clear page - Check if it works
+*/
+void clear_scoreboard(void) {	
+	int page = 0;
+	int column;
+
+	for (column = 58; column < 79; column++) {
 		screenArray[column][page] = 0;
 	}
 	display_update();

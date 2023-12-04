@@ -14,6 +14,9 @@
 /* Change depending on difficulty?*/
 #define RACKET_HEIGHT 10
 
+/* Game speed */
+int speed;
+
 /* Player 1 */
 int racket1_X;
 int racket1_Y;

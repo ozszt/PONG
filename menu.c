@@ -3,7 +3,6 @@
  * 
  * Author: Seerat Yasir
  * Last edited: 30-11-2023
- *  
 */
 
 #include "menuHeader.h"
@@ -12,59 +11,48 @@ int startGame = 0;
 int gameMode = 1; // 0 = singleplayer (vs AI), 1 = multiplayer 
 int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
 
-// Need to add BTN2 for back?
-void displayStartScreen() {
-    while (startGame == 0) {  // Loop made to support going back to menu and between options play, mode and highscore
-        startGame = navigateMainScreen(gameMode, difficulty);
-        // if the play option is chosen, navigate returns 1 and we start playing the game.
-    }
-
-    delay(500);
-    playGame(gameMode, difficulty); // To do: Make sure we loop main screen after playing a game
-}
-
 int navigateMainScreen(int gameMode, int difficulty) {
     int option = 0;  
 
-    while (btn1() == 0) {    
-        if (btn4() == 1) {
-            option++;
-            option = option % 3;
-            display_clear();
-            delay(220);
+    while(1) {
+        while (btn1() == 0) {    
+            if (btn4() == 1) {
+                option++;
+                option = option % 3;
+                display_clear();
+                delay(220);
+            }
+
+            display_string(1, 1, "Play");
+            display_string(1, 13, "Modes");
+            display_string(1, 23, "Highscores");
+
+            /* TODO: Remove line */
+            if (option == 0) {  // Light up right option by underlining it
+                display_line(1, 30, 9);
+            } else if (option == 1) {  
+                display_line(1, 42, 21);
+            } else if (option == 2) {  
+                display_line(1, 79, 31);
+            }  
+            
+            display_update();
         }
-
-        display_string(1, 1, "Play");
-        display_string(1, 13, "Modes");
-        display_string(1, 23, "Highscores");
-
-        /* TODO: Remove line */
-        if (option == 0) {  // Light up right option by underlining it
-            display_line(1, 30, 9);
-        } else if (option == 1) {  
-            display_line(1, 42, 21);
-        } else if (option == 2) {  
-            display_line(1, 79, 31);
-        }  
         
-        display_update();
+        if (option == 0) {
+            delay(200);
+            display_clear();
+            playGame(gameMode, difficulty);
+        } else if (option == 1) {
+            delay(200);
+            display_clear();
+            chooseMode(gameMode, difficulty);
+        } else if (option == 2) {
+            delay(200);
+            display_clear();
+            highscore_menu();
+        } 
     }
-    
-    if (option == 0) {
-        delay(200);
-        display_clear();
-        return 1;
-    } else if (option == 1) {
-        delay(200);
-        display_clear();
-        chooseMode(gameMode, difficulty);
-        return 0;
-    } else if (option == 2) {
-        delay(200);
-        display_clear();
-        //viewLeaderboard();
-        return 0;
-    } 
 }
 
 void chooseMode(int gameMode, int difficulty) {
@@ -98,8 +86,6 @@ void chooseMode(int gameMode, int difficulty) {
         
     }
     
-    //btn1() = 0; // force btn1 to be 0 so next loop can be executed
-
     while (btn1() == 0) {    
         if (btn4() == 1) {
             difficulty++;

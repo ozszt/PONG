@@ -16,10 +16,18 @@
 
 // Called from menu.c
 void playGame(int gameMode, int difficulty) {
+    if(difficulty == 0) {   // Easy
+        speed = 10;
+    } else if(difficulty == 1) {    // Medium
+        speed = 6;
+    } else if(difficulty == 0) {    // Hard
+        speed = 3;
+    }
+
     if (gameMode == 0) {
-        //singleplayerGame(difficulty);
+        singleplayerGame(speed);
     } else if (gameMode == 1) {
-        multiplayergame();
+        multiplayergame(speed);
     }
 }
 
@@ -72,9 +80,8 @@ void multiplayergame(void) {
         else if (btn1() == 1) {
             move_racket(2, -1);
         }
-        delay(5);
+        delay(speed);   // delay(speed); Där speed = 10 ger easy, speed = 6 medium och speed = 3 hard
     }   
-}
 
     // Because each player gets 1 point each hit. May be changed if scoring is done in other ways.
     //int highestScore = max(player1score, player2score); 
@@ -93,7 +100,7 @@ void singleplayergame(int difficulty) {
 	        move_racket(1, 1);    // move racket and update pixel
             quicksleep(190000);
         }
-        if (btn3() == 1) {
+        else if (btn3() == 1) {
             move_racket(1, -1);
             quicksleep(190000);
         }
@@ -288,14 +295,14 @@ float sin(float x) {
     return result;
 }
 
-// Kolla om den funkar nu. Om inte kanske vi måste skapa en funktion som hanterar att displaya ints 
 void updateScore(void) {
+    clear_scoreboard();
     char scoreboard[3];
     sprintf(scoreboard, "%d:%d", player1score, player2score);
     /* make sure that : is always in the middle of the screen */
     if(player1score < 10) {
         display_string(62, 1, scoreboard);
     } else {
-        display_string(61, 1, scoreboard);
+        display_string(58, 1, scoreboard);
     }
 }

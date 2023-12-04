@@ -200,13 +200,5 @@ void highscore_menu(){
             display_string(30,12,score_str);
             display_update();
         }
-        
-        
-
     }
-    
-    
-    
-
-
 }

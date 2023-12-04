@@ -32,7 +32,7 @@ int speed_Y;
 int player1score;
 int player2score;
 
-void playGame(int* gameMode, int* difficulty);
+void playGame(int gameMode, int difficulty);
 void init_game(void);
 void multiplayergame(void);
 void singleplayergame(void);

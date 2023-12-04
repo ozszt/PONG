@@ -16,10 +16,10 @@
 // Should then the game be timed? Or max score? 
 
 // Called from menu.c
-void playGame(int* gameMode, int* difficulty) {
-    if (*gameMode == 0) {
-        singleplayerGame(*difficulty);
-    } else if (*gameMode == 1) {
+void playGame(int gameMode, int difficulty) {
+    if (gameMode == 0) {
+        singleplayerGame(difficulty);
+    } else if (gameMode == 1) {
         multiplayerGame();
     }
 }

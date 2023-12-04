@@ -8,26 +8,23 @@
 
 #include "menuHeader.h"
 
-volatile int playGame = 0;
-volatile int gameMode = 1; // 0 = singleplayer (vs AI), 1 = multiplayer 
-volatile int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
+int playGame = 0;
+int gameMode = 1; // 0 = singleplayer (vs AI), 1 = multiplayer 
+int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
 
 // Need to add BTN2 for back?
 void displayStartScreen() {
-    volatile int* playGamePtr = &playGame; // make this an int
-    volatile int* gameModePtr = &gameMode;
-    volatile int* difficultyPtr = &difficulty;
 
-    while (*playGamePtr == 0) {  // Loop made to support going back to menu and between options play, mode and highscore
-        *playGamePtr = navigateMainScreen(gameModePtr, difficultyPtr);
+    while (playGame == 0) {  // Loop made to support going back to menu and between options play, mode and highscore
+        playGame = navigateMainScreen(gameMode, difficulty);
         // if the play option is chosen, navigate returns 1 and we start playing the game.
     }
 
     delay(500);
-    playGame(gameModePtr, difficultyPtr); // To do: Make sure we loop main screen after playing a game
+    playGame(gameMode, difficulty); // To do: Make sure we loop main screen after playing a game
 }
 
-int navigateMainScreen(int* gameMode, int *difficulty) {
+int navigateMainScreen(int gameMode, int difficulty) {
     int option = 0;  // Make option volatile
 
     while (btn1() == 0) {    
@@ -69,11 +66,12 @@ int navigateMainScreen(int* gameMode, int *difficulty) {
     }
 }
 
-void chooseMode(int* gameMode, int* difficulty) {
+void chooseMode(int gameMode, int difficulty) {
     while (btn1() == 0) {    
+
         if (btn4() == 1) {
-            (*gameMode)++;
-            *gameMode = *gameMode % 2;
+            gameMode++;
+            gameMode = gameMode % 2;
             display_clear();
         }
 
@@ -81,9 +79,9 @@ void chooseMode(int* gameMode, int* difficulty) {
         display_string(50, 11, "Two players");
         display_string(100, 11, "Player vs AI");
 
-        if (*gameMode == 0) {  // light up right option by underlining it
+        if (gameMode == 0) {  // light up right option by underlining it
             display_string(50, 19, "___________");
-        } else if (*gameMode == 1) {  
+        } else if (gameMode == 1) {  
             display_string(100, 19, "____________");
         }
 
@@ -95,8 +93,8 @@ void chooseMode(int* gameMode, int* difficulty) {
 
     while (btn1() == 0) {    
         if (btn4() == 1) {
-            (*difficulty)++;
-            *difficulty = *difficulty % 3; // May add more options
+            difficulty++;
+            difficulty = difficulty % 3; // May add more options
             display_clear();
         }
 
@@ -105,11 +103,11 @@ void chooseMode(int* gameMode, int* difficulty) {
         display_string(75, 11, "Medium");
         display_string(100, 11, "Hard");
 
-        if (*difficulty == 0) {  // light up right option by underlining it
+        if (difficulty == 0) {  // light up right option by underlining it
             display_string(50, 19, "____");
-        } else if (*difficulty == 1) {  
+        } else if (difficulty == 1) {  
             display_string(75, 19, "______");
-        } else if (*difficulty == 2) {
+        } else if (difficulty == 2) {
             display_string(100, 19, "____");                
         }
 

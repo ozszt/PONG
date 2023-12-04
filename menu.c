@@ -14,11 +14,14 @@ int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
 
 // Need to add BTN2 for back?
 void displayStartScreen() {
-    while (playGame == 0) {  // Loop made to support going back to menu and between options play, mode and highscore
+    display_clear();
+
+    while (startGame == 0) {  // Loop made to support going back to menu and between options play, mode and highscore
         startGame = navigateMainScreen(gameMode, difficulty);
         // if the play option is chosen, navigate returns 1 and we start playing the game.
     }
-
+    startGame = 0;
+    
     delay(500);
     playGame(gameMode, difficulty); // To do: Make sure we loop main screen after playing a game
 }
@@ -26,20 +29,19 @@ void displayStartScreen() {
 int navigateMainScreen(int gameMode, int difficulty) {
     int option = 0;  
 
-
+    
     while (btn1() == 0) {    
         if (btn4() == 1) {
             option++;
             option = option % 3;
-            display_clear();
             delay(220);
+            display_clear();
         }
 
         display_string(1, 1, "Play");
         display_string(1, 13, "Modes");
         display_string(1, 23, "Highscores");
 
-        /* TODO: Remove line */
         if (option == 0) {  // Light up right option by underlining it
             display_line(1, 30, 9);
         } else if (option == 1) {  
@@ -63,7 +65,7 @@ int navigateMainScreen(int gameMode, int difficulty) {
     } else if (option == 2) {
         delay(200);
         display_clear();
-        //viewLeaderboard();
+        highscore_menu();
         return 0;
     } 
 }
@@ -73,9 +75,9 @@ void chooseMode(int gameMode, int difficulty) {
 
         if (btn4() == 1) {
             gameMode++;
-            gameMode = gameMode % 2;
-            display_clear();
+            gameMode = gameMode % 2; //1 multi, 0 single
             delay(250);
+            display_clear();
         }
 
         display_string(1, 1, "Gamemode: ");
@@ -83,9 +85,9 @@ void chooseMode(int gameMode, int difficulty) {
         display_string(1, 23, "Player vs AI");
 
         if (gameMode == 0) {  // light up right option by underlining it
-            display_line(1, 90, 20);
-        } else if (gameMode == 1) {  
             display_line(1, 97, 31);
+        } else if (gameMode == 1) {  
+            display_line(1, 90, 20);
         }
 
         display_update();
@@ -94,34 +96,29 @@ void chooseMode(int gameMode, int difficulty) {
     delay(500);
     display_clear();
 
-    if (gameMode == 1)
-    {
-        
-    }
-    
-    //btn1() = 0; // force btn1 to be 0 so next loop can be executed
+    if (gameMode == 0)
+    {   
+        while (btn1() == 0) {    
+            if (btn4() == 1) {
+                difficulty++;
+                difficulty = difficulty % 3; // May add more options
+                delay(250);
+                display_clear();
+            }
 
-    while (btn1() == 0) {    
-        if (btn4() == 1) {
-            difficulty++;
-            difficulty = difficulty % 3; // May add more options
-            display_clear();
+            display_string(1, 1, "Difficulty level: ");
+            display_string(1, 13, "Easy");
+            display_string(64,16, "Medium");
+            display_string(1, 23, "Hard");
+
+            if (difficulty == 0) {  // light up right option by underlining it
+                display_line(2, 30, 21);
+            } else if (difficulty == 1) {  
+                display_line(64, 115, 24);
+            } else if (difficulty == 2) {
+                display_line(2, 30, 31);                
+            }
         }
-
-        display_string(2, 11, "Difficulty level: ");
-        display_string(50, 11, "Easy");
-        display_string(75, 11, "Medium");
-        display_string(100, 11, "Hard");
-
-        if (difficulty == 0) {  // light up right option by underlining it
-            display_string(50, 19, "____");
-        } else if (difficulty == 1) {  
-            display_string(75, 19, "______");
-        } else if (difficulty == 2) {
-            display_string(100, 19, "____");                
-        }
-
-        display_update();
     }
 }
 

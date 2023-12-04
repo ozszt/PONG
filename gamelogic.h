@@ -35,14 +35,14 @@ int player2score;
 void playGame(int gameMode, int difficulty);
 void init_game(void);
 void multiplayergame(void);
-void singleplayergame(void);
+void singleplayergame(int difficulty);
 /* Direction 1 for up, -1 for down */
 void move_racket(int racket, int direction);
 /* Returns 0 if ball is in game, 1 if player 2 misses and 2 if player 1 misses ball */
 int ball_move(void);
 /* Helper method to figure out ball_Y movement after hitting the walls or a racket */
 float speedYUpdate(int racket);
-void update_score(int player1score, int player2score);
+void updateScore(void);
 
 int max(int a, int b);
 

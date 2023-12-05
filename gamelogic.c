@@ -16,11 +16,21 @@
 
 // Called from menu.c
 void playGame(int gameMode, int difficulty) {
-    if (gameMode == 0) {
-        //singleplayerGame(difficulty);
-    } else if (gameMode == 1) {
-        multiplayergame();
+    if(difficulty == 0) {   // Easy
+        speed = 10;
+    } else if(difficulty == 1) {    // Medium
+        speed = 6;
+    } else if(difficulty == 0) {    // Hard
+        speed = 3;
     }
+
+    if (gameMode == 0) {
+        singleplayergame(speed);
+    } else if (gameMode == 1) {
+        multiplayergame(speed);
+    }
+
+    
 }
 
 void init_game(){
@@ -57,55 +67,49 @@ void init_game(){
 /*
 Function for a multiplayer game. 
 */
-void multiplayergame(void) {
-    player1score = 0;
-    player2score = 0;
-    int winner = 0;
+void multiplayergame(int speed) {
+    int playerwinner = 0;
     init_game();
 
-    while(winner == 0) {
-        winner = ball_move();    // Returns 0 if ball is still in game
+    while(playerwinner == 0) {
+        playerwinner= ball_move();    // Returns 0 if ball is still in game
         /* Player 1*/
 	    if (btn4() == 1) {
 	        move_racket(1, 1);
         }
-        else if (btn3() == 1) {
+        if (btn3() == 1) {
             move_racket(1, -1);
         }
         /* Player 2*/
-        else if (btn2() == 1) {
+        if (btn2() == 1) {
             move_racket(2, 1);
         }
-        else if (btn1() == 1) {
+        if (btn1() == 1) {
             move_racket(2, -1);
         }
-        delay(5);
+        delay(speed);
     }
 
 
     // Because each player gets 1 point each hit. May be changed if scoring is done in other ways.
-    int highestScore = max(player1score, player2score); 
+    int highestScore = max(player1.score, player2.score); 
+    winner.score = highestScore;
     display_clear();
-    quicksleep(10000);
-    display_string(1,1,"game over");
-    //endGameMultiplayer(winner, highestScore);
+    endGameMultiplayer(playerwinner, highestScore);
 }   
 
-
-
-
-void singleplayergame(int difficulty) {
+void singleplayergame(int speed) {
     init_game();
+    // TODO: DECLARE PLAYER 2 AS AI
 
-    //int pixel = 12; // or 11 --> basically position
 	while(1) {	   
 	    if (btn4() == 1) {
 	        move_racket(1, 1);    // move racket and update pixel
-            //quicksleep(190000);
         }
         if (btn3() == 1) {
             move_racket(1, -1);
         }
+        
         
        // AIpredictNextMove();
     }
@@ -115,63 +119,62 @@ void singleplayergame(int difficulty) {
 
 /* Moves racket one pixel in desired direction */
 void move_racket(int racket, int direction) {
+    //delay(10);
     int x, y, full_racket;
 
     /* Move racket up by one pixel*/
     if (direction == 1)
     {
         /* Left racket */
-        if (racket == 1 && racket1_Y > 0 )
+        if (racket == 1 && racket1_Y > 1 )
         {
             x = racket1_X;
             y = racket1_Y;
             full_racket = racket1_Y + RACKET_HEIGHT;
             racket1_Y--;
+            display_clear_pixel(x, full_racket);
+            display_vertical(y - 1, full_racket - 1, x);
         }
 
         /* Right racket*/
-        else if (racket == 2 && racket2_Y > 0)
+        if (racket == 2 && racket2_Y > 1)
         {
             x = racket2_X;
             y = racket2_Y;
             full_racket = racket2_Y + RACKET_HEIGHT;
             racket2_Y--;
+            display_clear_pixel(x, full_racket);
+            display_vertical(y - 1, full_racket - 1, x);
         }
 
-        display_clear_pixel(x, full_racket);
-        display_vertical(y - 1, full_racket - 1, x);
-        display_update();
     }
 
     /* Move racket down by one pixel */
     if (direction == -1 )
     {
-        if (racket == 1)
+        if (racket == 1 && racket1_Y + RACKET_HEIGHT < 32)
         {
             x = racket1_X;
             y = racket1_Y;
             full_racket = racket1_Y + RACKET_HEIGHT;
             racket1_Y++;
+            display_clear_pixel(x, y);
+            display_vertical(y + 1, full_racket + 1, x);
         }
         /* Right racket*/
-        else if (racket == 2)
+        if (racket == 2 && racket2_Y + RACKET_HEIGHT < 32)
         {
             x = racket2_X;
             y = racket2_Y;
             full_racket = racket2_Y + RACKET_HEIGHT;
             racket2_Y++;
-        }
-
-        if (y + RACKET_HEIGHT < 32)
-        {
-
             display_clear_pixel(x, y);
             display_vertical(y + 1, full_racket + 1, x);
-            display_update();
         }
 
-
+        
     }
+    
 }
 
 /* 
@@ -188,7 +191,7 @@ int ball_move(void) {
         if (check_if_pixel_is_lit(1, ball_Y) == 1) { 
             speed_X *= -1.5;
             speed_Y = speedYUpdate(1);
-            player1score++;
+            player1.score++;
             updateScore();
         } else { 
             /* player 1 misses ball and player 2/ AI wins */
@@ -200,7 +203,7 @@ int ball_move(void) {
         if (check_if_pixel_is_lit(127, ball_Y) == 1) {
             speed_X *= -1.5;
             speed_Y = speedYUpdate(2);
-            player2score++;
+            player2.score++;
             updateScore();
         } else {    
             /* player 2 misses ball and player 1 wins */
@@ -224,12 +227,12 @@ int ball_move(void) {
 /* Updates ball_Y speed/ direction */
 float speedYUpdate(int racket) {
     float hittingPosition; // Number 0 to 1 representing the hitting position of the ball on the racket
-    if (racket == 1) {
+    /* if (racket == 1) {
         hittingPosition = ball_Y - racket1_Y / (float)(RACKET_HEIGHT - 1);
     } else if (racket == 2) {
         hittingPosition = ball_Y - racket2_Y / (float)(RACKET_HEIGHT - 1);
     }
-    
+     */
     float reflectionFactor = 1.0 + hittingPosition * 0.5;
     float trajectoryAngle = atan2(speed_Y, speed_X);
     float modifiedAngle = trajectoryAngle * reflectionFactor;
@@ -240,13 +243,14 @@ float speedYUpdate(int racket) {
 
 // Kolla om den funkar nu. Om inte kanske vi måste skapa en funktion som hanterar att displaya ints 
 void updateScore(void) {
+    clear_scoreboard();
     char scoreboard[3];
-    sprintf(scoreboard, "%d:%d", player1score, player2score);
+    sprintf(scoreboard, "%d:%d", player1.score, player2.score);
     /* make sure that : is always in the middle of the screen */
     if(player1score < 10) {
         display_string(62, 1, scoreboard);
     } else {
-        display_string(61, 1, scoreboard);
+        display_string(58, 1, scoreboard);
     }
 }
 

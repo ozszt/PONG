@@ -18,7 +18,7 @@ int navigateMainScreen(int gameMode, int difficulty) {
         if (btn4() == 1) {
             option++;
             option = option % 3;
-            delay(220);
+            delay(200);
             display_clear();
         }
 

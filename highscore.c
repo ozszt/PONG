@@ -13,19 +13,25 @@
 
 /** Called after a game has ended*/
 void check_score(){
-    int rank;
+    int rank = 0;
     for(rank = 0; rank < 10; rank++){
         if (winner.score >= highscore_list[rank].score)
         {
+            display_clear();
+            display_string(16,16, "New highscore!");
+            delay(3000);
             set_initials();
             update_score(rank);
             break;
         }
     }
+        
+    navigateMainScreen(gameMode,difficulty);
+        
 }
 
 /**
- * BUG: Shows a random symbol next to the letters when scrolling through the alphabet
+ * BUG: Might show a random symbol next to the letters when scrolling through the alphabet
 */
 void set_initials() {
     display_clear();
@@ -103,12 +109,12 @@ void set_initials() {
         {    
             if (btn4() == 1)
             {
-                return;
+                delay(500);
+                set_initials();
             }
             else if (btn1() == 1)
             {
-                delay(500);
-                set_initials();
+                return;
             }
         } 
 }
@@ -117,15 +123,14 @@ void set_initials() {
 void update_score(int rank){
     display_clear();
     int i;
-    for (i = 9; i >= rank; i--)
+    for (i = 9; i > rank; i--)
     {
         highscore_list[i].score = highscore_list[i-1].score;
-        strcpy(&highscore_list[i-1].name,&highscore_list[i].name);
+        strcpy(&highscore_list[i].name,&highscore_list[i].name);
     } 
 
     strcpy(&highscore_list[rank].name, &winner.name);
     highscore_list[rank].score = winner.score;
-    display_update();
 
     highscore_menu();
     
@@ -133,7 +138,8 @@ void update_score(int rank){
 
 void highscore_init(){
     /* Initialize highscore list */
-    highscore_list[0].score = 0;
+    highscore_list[0].score = 10;
+    strcpy(&highscore_list[0].name, "mee");
     highscore_list[1].score = 0;
     highscore_list[2].score = 0;
     highscore_list[3].score = 0;
@@ -191,7 +197,7 @@ void highscore_menu(){
     if (btn1() == 1)
     {   
         delay(250);
-        navigateMainScreen(gameMode,difficulty);
+        navigateMainScreen(1,0);
     }
     
     

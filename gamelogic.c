@@ -9,19 +9,19 @@
 #include "globalvars.h"
 #include "gamelogic.h"
 
-// Difficulty: 0 = easy, 1 = medium, 2 = hard
+/* Difficulty and speed. May be changed */
+#define EASY_SPEED = 8
+#define MEDIUM_SPEED = 5
+#define HARD_SPEED = 2
 
-// Should a player score each time they hit the ball, or each time their opponent misses?
-// Should then the game be timed? Or max score? 
-
-// Called from menu.c
+/* Called from menu.c. Calculates speed and starts the right game */
 void playGame(int gameMode, int difficulty) {
-    if(difficulty == 0) {   // Easy
-        speed = 10;
-    } else if(difficulty == 1) {    // Medium
-        speed = 6;
-    } else if(difficulty == 0) {    // Hard
-        speed = 3;
+    if(difficulty == 0) {  
+        speed = EASY_SPEED;
+    } else if(difficulty == 1) {    
+        speed = MEDIUM_SPEED;
+    } else if(difficulty == 2) {    
+        speed = HARD_SPEED;
     }
 
     if (gameMode == 0) {
@@ -31,34 +31,54 @@ void playGame(int gameMode, int difficulty) {
     }
 }
 
-void init_game(){
-    display_clear();
+/* 
+ * Initializes the game. 
+ */
+void init_game(){    
     
-    // Racket starting values
+    /* Racket and ball starting values */    
     racket1_X = 1;
-    racket1_Y = 11;
+    racket1_Y = (32-RACKET_HEIGHT)/2;
     racket2_X = 128;
-    racket2_Y = 11;
-
-    // Ball starting values - zero indexed
+    racket2_Y = (32-RACKET_HEIGHT)/2;
     ball_X = 64;
     ball_Y = 16;
     speed_X = 1;
     speed_Y = 0; // Ball goes straight in the beginning
+
+    /* Countdown */
+    count_down();
 
     display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
     display_ball(ball_X, ball_Y);
 
     updateScore();
+}
 
-    // Countdown before starting?
+/* 
+ * Function to display a countdown 
+ */
+void count_down(void) {
+    display_clear();
+    display_string(62, 14, '3');
+    delay(200);
+    display_clear();
+    display_string(62, 14, '2');
+    delay(200);
+    display_clear();
+    display_string(62, 14, '1');
+    delay(200);
+    display_clear();
+    display_string(58, 14, 'GO!');
+    delay(200);
+    display_clear();
 }
 
 /*
-Function for a multiplayer game. 
-*/
-void multiplayergame(void) {
+ * Function for a multiplayer game. 
+ */
+void multiplayergame(int speed) {
     player1score = 0;
     player2score = 0;
     int winner = 0;
@@ -80,7 +100,7 @@ void multiplayergame(void) {
         else if (btn1() == 1) {
             move_racket(2, -1);
         }
-        delay(speed);   // delay(speed); Där speed = 10 ger easy, speed = 6 medium och speed = 3 hard
+        delay(speed);   // Affects the speed of the game
     }   
 
     // Because each player gets 1 point each hit. May be changed if scoring is done in other ways.
@@ -92,24 +112,46 @@ void multiplayergame(void) {
 
 
 void singleplayergame(int difficulty) {
+    player1score = 0;  // Player
+    player2score = 0;  // AI
+    int winner = 0;
     init_game();
 
-    //int pixel = 12; // or 11 --> basically position
-	while(1) {	   
-	    if (btn4() == 1) {
-	        move_racket(1, 1);    // move racket and update pixel
-            quicksleep(190000);
+    while(winner == 0) {
+        winner = ball_move();    // Returns 0 if ball is still in game
+        /* Player 1*/
+        if (btn4() == 1) {
+            move_racket(1, 1);
         }
         else if (btn3() == 1) {
             move_racket(1, -1);
-            quicksleep(190000);
         }
         
-       // AIpredictNextMove();
-    }
+        delay(speed);   // delay(speed); Där speed = 8 ger easy, speed = 5 medium och speed = 2 hard
+        
+        if (ball_X % speed == 0) {  // Move above delay?
+            ai_move();
+        }
+    }   
 
-    // AI difficulty
+    //int highestScore = max(player1score, player2score); 
+    display_clear();
+    quicksleep(10000);
+    //endGameSingleplayer(winner, highestScore);
 } 
+
+/* 
+ * AI movement. Is called less or more frequently depending on the difficulty of the game,
+ * and moves up if the balls location is over the racket and down if the ball is lower.
+ * Remains it's position if the ball is on eye-level to the racket.   
+ */
+void ai_move(void) {
+    if (ball_Y < racket1_Y) {
+        move_racket(2, 1);
+    } else if (ball_Y + 1 > racket1_Y + RACKET_HEIGHT) { // bottom of the ball is lower than racket
+        move_racket(2, -1);
+    } // else remain position
+}
 
 /* Moves racket one pixel in desired direction */
 void move_racket(int racket, int direction) {

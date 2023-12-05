@@ -28,19 +28,29 @@ void playGame(int gameMode, int difficulty) {
         singleplayerGame(speed);
     } else if (gameMode == 1) {
         multiplayergame(speed);
-    }
+    } 
 }
 
 /* 
  * Initializes the game. 
  */
-void init_game(){    
-    
-    /* Racket and ball starting values */    
+void init_game(){
+    display_clear();
+  
+    // Players
+    strcpy(&player1.name,"");
+    player1.score = 0;
+    strcpy(&player2.name,"");
+    player2.score = 0;
+    strcpy(&winner.name,"");
+    winner.score = 0;
+
+  /* Racket and ball starting values */    
     racket1_X = 1;
     racket1_Y = (32-RACKET_HEIGHT)/2;
     racket2_X = 128;
     racket2_Y = (32-RACKET_HEIGHT)/2;
+
     ball_X = 64;
     ball_Y = 16;
     speed_X = 1;
@@ -53,7 +63,7 @@ void init_game(){
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
     display_ball(ball_X, ball_Y);
 
-    updateScore();
+    update_scoreboard();
 }
 
 /* 
@@ -79,13 +89,13 @@ void count_down(void) {
  * Function for a multiplayer game. 
  */
 void multiplayergame(int speed) {
-    player1score = 0;
-    player2score = 0;
-    int winner = 0;
+    //player1score = 0;
+    //player2score = 0;
+    int playerwinner = 0;
     init_game();
 
-    while(winner == 0) {
-        winner = ball_move();    // Returns 0 if ball is still in game
+    while(playerwinner == 0) {
+        playerwinner = ball_move();    // Returns 0 if ball is still in game
         /* Player 1*/
         if (btn4() == 1) {
             move_racket(1, 1);
@@ -104,20 +114,19 @@ void multiplayergame(int speed) {
     }   
 
     // Because each player gets 1 point each hit. May be changed if scoring is done in other ways.
-    //int highestScore = max(player1score, player2score); 
+    int highestScore = max(player1.score, player2.score); 
+    winner.score = highestScore;
     display_clear();
-    quicksleep(10000);
-    //endGameMultiplayer(winner, highestScore);
-} 
-
+    endGameMultiplayer(playerwinner, highestScore);
+}   
 
 void singleplayergame(int difficulty) {
-    player1score = 0;  // Player
-    player2score = 0;  // AI
-    int winner = 0;
+    //player1score = 0;  // Player
+    //player2score = 0;  // AI
+    int playerwinner = 0;
     init_game();
 
-    while(winner == 0) {
+    while(playerwinner == 0) {
         winner = ball_move();    // Returns 0 if ball is still in game
         /* Player 1*/
         if (btn4() == 1) {
@@ -127,17 +136,17 @@ void singleplayergame(int difficulty) {
             move_racket(1, -1);
         }
         
-        delay(speed);   // delay(speed); Där speed = 8 ger easy, speed = 5 medium och speed = 2 hard
-        
-        if (ball_X % speed == 0) {  // Move above delay?
+        if (ball_X % speed == 0) { // Moves in a specific frequence
             ai_move();
         }
-    }   
-
-    //int highestScore = max(player1score, player2score); 
+      
+        delay(speed);   // delay(speed); Där speed = 8 ger easy, speed = 5 medium och speed = 2 hard
+    }     
+  
+    //int highestScore = max(player1.score, player2.score); 
+    //winner.score = highestScore;
     display_clear();
-    quicksleep(10000);
-    //endGameSingleplayer(winner, highestScore);
+    //endGameSingleplayer();
 } 
 
 /* 
@@ -155,41 +164,56 @@ void ai_move(void) {
 
 /* Moves racket one pixel in desired direction */
 void move_racket(int racket, int direction) {
-    int x, y, end_of_racket;
+    //delay(10);
+    int x, y, full_racket;
 
-    /* Left racket */
-    if (racket == 1 && racket1_Y > 0 && racket1_Y < 32-RACKET_HEIGHT) { // make sure racket is in bound        
-        x = racket1_X; // x constant
-        y = racket1_Y; // Save last racket y value
-
-        if (direction == 1) {
+    /* Move racket up by one pixel*/
+    if (direction == 1)
+    {
+        /* Left racket */
+        if (racket == 1 && racket1_Y > 1 )
+        {
+            x = racket1_X;
+            y = racket1_Y;
+            full_racket = racket1_Y + RACKET_HEIGHT;
             racket1_Y--;
-            display_clear_pixel(x, racket1_Y + RACKET_HEIGHT); 
-
-        } else if (direction == -1) {
-            racket1_Y++;
-            display_clear_pixel(x, y);  // check if we can see the pixel being removed before the paddle is updated
+            display_clear_pixel(x, full_racket);
+            display_vertical(y - 1, full_racket - 1, x);
         }
 
-        end_of_racket = racket1_Y + RACKET_HEIGHT;
-        display_vertical(racket1_Y, end_of_racket, x);
-
-    /* Right racket */
-    } else if(racket == 2 && racket2_Y >= 0 && racket2_Y < 32-RACKET_HEIGHT) {
-        x = racket2_X; // x constant
-        y = racket2_Y; // Save last racket y value
-
-        if (direction == 1) {
+        /* Right racket*/
+        if (racket == 2 && racket2_Y > 1)
+        {
+            x = racket2_X;
+            y = racket2_Y;
+            full_racket = racket2_Y + RACKET_HEIGHT;
             racket2_Y--;
-            display_clear_pixel(x, racket2_Y + RACKET_HEIGHT);
-
-        } else if (direction == -1) {
+            display_clear_pixel(x, full_racket);
+            display_vertical(y - 1, full_racket - 1, x);
+        }
+    }
+    /* Move racket down by one pixel */
+    if (direction == -1 )
+    {
+        if (racket == 1 && racket1_Y + RACKET_HEIGHT < 32)
+        {
+            x = racket1_X;
+            y = racket1_Y;
+            full_racket = racket1_Y + RACKET_HEIGHT;
+            racket1_Y++;
+            display_clear_pixel(x, y);
+            display_vertical(y + 1, full_racket + 1, x);
+        }
+        /* Right racket*/
+        if (racket == 2 && racket2_Y + RACKET_HEIGHT < 32)
+        {
+            x = racket2_X;
+            y = racket2_Y;
+            full_racket = racket2_Y + RACKET_HEIGHT;
             racket2_Y++;
             display_clear_pixel(x, y);
+            display_vertical(y + 1, full_racket + 1, x);
         }
-
-        end_of_racket = racket2_Y + RACKET_HEIGHT;
-        display_vertical(racket2_Y, end_of_racket, x);
     }
 }
 
@@ -201,25 +225,26 @@ void move_racket(int racket, int direction) {
 int ball_move(void) {
     /* If a paddle is hit, increment speed with 1,5 in positive or negative x-direction */  
     /* ball hits left racket */
+    //delay(40);
     clear_ball(ball_X, ball_Y);
-    if (ball_X == 2) {   
+    if (ball_X == 3) {   
         if (check_if_pixel_is_lit(1, ball_Y) == 1) { 
-            speed_X *= 1.5;
+            speed_X *= -1.5;
             speed_Y = speedYUpdate(1);
-            player1score++;
-            updateScore();
+            player1.score++;
+            update_scoreboard();
         } else { 
             /* player 1 misses ball and player 2/ AI wins */
             return 2; 
         } 
     } 
     /* ball hits right racket */
-    if (ball_X == 126) { 
-        if (check_if_pixel_is_lit(128, ball_Y) == 1) {
+    if (ball_X == 125) { // or 126
+        if (check_if_pixel_is_lit(127, ball_Y) == 1) {  // or 128
             speed_X *= -1.5;
             speed_Y = speedYUpdate(2);
-            player2score++;
-            updateScore();
+            player2.score++;
+            update_scoreboard();
         } else {    
             /* player 2 misses ball and player 1 wins */
             return 1; 
@@ -227,7 +252,7 @@ int ball_move(void) {
     }
 
     /* Ball hits upper or lower wall - it will bounce/mirror movement */
-    if (ball_Y == 1 || ball_Y == 32) { 
+    if (ball_Y <= 1 || ball_Y >= 32) { 
         speed_Y *= -1;
     }
 
@@ -242,18 +267,31 @@ int ball_move(void) {
 /* Updates ball_Y speed/ direction */
 float speedYUpdate(int racket) {
     float hittingPosition; // Number 0 to 1 representing the hitting position of the ball on the racket
-    if (racket == 1) {
+    /* if (racket == 1) {
         hittingPosition = ball_Y - racket1_Y / (float)(RACKET_HEIGHT - 1);
     } else if (racket == 2) {
         hittingPosition = ball_Y - racket2_Y / (float)(RACKET_HEIGHT - 1);
     }
-    
+     */
     float reflectionFactor = 1.0 + hittingPosition * 0.5;
     float trajectoryAngle = atan2(speed_Y, speed_X);
     float modifiedAngle = trajectoryAngle * reflectionFactor;
 
     // Update speed_Y based on the modified angle
     return (int) sin(modifiedAngle);
+}
+
+// Kolla om den funkar nu. Om inte kanske vi måste skapa en funktion som hanterar att displaya ints 
+void update_scoreboard(void) {
+    clear_scoreboard();
+    char scoreboard[3];
+    sprintf(scoreboard, "%d:%d", player1.score, player2.score);
+    /* make sure that : is always in the middle of the screen */
+    if(player1score < 10) {
+        display_string(62, 1, scoreboard);
+    } else {
+        display_string(58, 1, scoreboard);
+    }
 }
 
 /* Math helper functions */
@@ -335,16 +373,4 @@ float sin(float x) {
         result += term;
     }
     return result;
-}
-
-void updateScore(void) {
-    clear_scoreboard();
-    char scoreboard[3];
-    sprintf(scoreboard, "%d:%d", player1score, player2score);
-    /* make sure that : is always in the middle of the screen */
-    if(player1score < 10) {
-        display_string(62, 1, scoreboard);
-    } else {
-        display_string(58, 1, scoreboard);
-    }
 }

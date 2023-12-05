@@ -10,8 +10,7 @@ void set_new_highscore();
 void set_initials1();
 void check_score();
 void highscore_init();
-void set_initials1(void);
-void update_score();
+void update_score(int rank);
 void highscore_menu();
 
 struct highscore
@@ -24,6 +23,7 @@ char initials[3] = "";
 char letter[26] = { "ABCDEFGHIJKLMNOPQRSTUVWXYZ" };
 //char* letter =  "ABCDEFGHIJKLMNOPQRSTUVWXYZ" ;
 struct highscore highscore_list[10];
+
 
 
 

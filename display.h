@@ -31,6 +31,7 @@ void display_pixel(int x, int y);
 void display_clear(void);
 void display_clear_pixel(int x, int y);
 void display_clear_page(int page);
+void clear_scoreboard(void);
 void display_line(int x1,int z1, int y1);
 void display_vertical(int x1,int z1, int y1);
 void display_ball(int x, int y);

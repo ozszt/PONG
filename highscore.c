@@ -6,11 +6,6 @@
 #include "highscore.h"
 #include "menuHeader.h"
 
-/**
- * 
-*/
-
-
 /** Called after a game has ended*/
 void check_score(){
     int rank = 0;
@@ -25,9 +20,7 @@ void check_score(){
             break;
         }
     }
-        
-    navigateMainScreen(gameMode,difficulty);
-        
+    navigateMainScreen(gameMode,difficulty);   
 }
 
 /**
@@ -133,7 +126,6 @@ void update_score(int rank){
     highscore_list[rank].score = winner.score;
 
     highscore_menu();
-    
 }
 
 void highscore_init(){
@@ -199,6 +191,4 @@ void highscore_menu(){
         delay(250);
         navigateMainScreen(1,0);
     }
-    
-    
 }

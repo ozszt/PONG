@@ -3,53 +3,58 @@
  * 
  * Author: Seerat Yasir
  * Last edited: 30-11-2023
- *  
 */
 
 #include "globalvars.h"
 #include "menuHeader.h"
 
+int startGame = 0;
+int gameMode = 1; // 0 = singleplayer (vs AI), 1 = multiplayer 
+int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
+
 int navigateMainScreen(int gameMode, int difficulty) {
     display_clear();
     int option = 0;  
 
+    while(1) {
+        while (btn1() == 0) {    
+            if (btn4() == 1) {
+                option++;
+                option = option % 3;
+                display_clear();
+                delay(220);
+            }
 
-    while (btn1() == 0) {    
-        if (btn4() == 1) {
-            option++;
-            option = option % 3;
+            display_string(1, 1, "Play");
+            display_string(1, 13, "Modes");
+            display_string(1, 23, "Highscores");
+
+            /* TODO: Remove line */
+            if (option == 0) {  // Light up right option by underlining it
+                display_line(1, 30, 9);
+            } else if (option == 1) {  
+                display_line(1, 42, 21);
+            } else if (option == 2) {  
+                display_line(1, 79, 31);
+            }  
+            
+            display_update();
+        }
+        
+        if (option == 0) {
             delay(200);
             display_clear();
-        }
-
-        display_string(1, 1, "Play");
-        display_string(1, 13, "Modes");
-        display_string(1, 23, "Highscores");
-
-        if (option == 0) {  // Light up right option by underlining it
-            display_line(1, 30, 9);
-        } else if (option == 1) {  
-            display_line(1, 42, 21);
-        } else if (option == 2) {  
-            display_line(1, 79, 31);
-        }  
-        
-        display_update();
+            playGame(gameMode, difficulty);
+        } else if (option == 1) {
+            delay(200);
+            display_clear();
+            chooseMode(gameMode, difficulty);
+        } else if (option == 2) {
+            delay(200);
+            display_clear();
+            highscore_menu();
+        } 
     }
-    
-    if (option == 0) {
-        delay(200);
-        display_clear();
-        playGame(gameMode, difficulty);
-    } else if (option == 1) {
-        delay(200);
-        display_clear();
-        chooseMode(gameMode, difficulty);
-    } else if (option == 2) {
-        delay(200);
-        display_clear();
-        highscore_menu();
-    } 
 }
 
 void chooseMode(int gameMode, int difficulty) {
@@ -78,31 +83,28 @@ void chooseMode(int gameMode, int difficulty) {
     delay(500);
     display_clear();
 
-    if (gameMode == 0)
-    {   
-        while (btn1() == 0) {    
-            if (btn4() == 1) {
-                difficulty++;
-                difficulty = difficulty % 3; // May add more options
-                delay(250);
-                display_clear();
-            }
+    while (btn1() == 0) {    
+        if (btn4() == 1) {
+            difficulty++;
+            difficulty = difficulty % 3; // May add more options
+            delay(250);
+            display_clear();
+        }
 
-            display_string(1, 1, "Difficulty level: ");
-            display_string(1, 13, "Easy");
-            display_string(64,16, "Medium");
-            display_string(1, 23, "Hard");
+        display_string(1, 1, "Difficulty level: ");
+        display_string(1, 13, "Easy");
+        display_string(64,16, "Medium");
+        display_string(1, 23, "Hard");
 
-            if (difficulty == 0) {  // light up right option by underlining it
-                display_line(2, 30, 21);
-            } else if (difficulty == 1) {  
-                display_line(64, 115, 24);
-            } else if (difficulty == 2) {
-                display_line(2, 30, 31);                
-            }
+        if (difficulty == 0) {  // light up right option by underlining it
+            display_line(2, 30, 21);
+        } else if (difficulty == 1) {  
+            display_line(64, 115, 24);
+        } else if (difficulty == 2) {
+            display_line(2, 30, 31);                
         }
     }
-
+    
     delay(250);
     navigateMainScreen(gameMode,difficulty);
 }
@@ -111,4 +113,3 @@ void chooseMode(int gameMode, int difficulty) {
 void displayEndScreen() {
     display_clear();
 }
-

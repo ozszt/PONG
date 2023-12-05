@@ -6,30 +6,14 @@
  *  
 */
 
+#include "globalvars.h"
 #include "menuHeader.h"
 
-int startGame = 0;
-int gameMode = 1; // 0 = singleplayer (vs AI), 1 = multiplayer 
-int difficulty = 0; // 0 = easy, 1 = medium, 2 = hard
-
-// Need to add BTN2 for back?
-void displayStartScreen() {
-    display_clear();
-
-    while (startGame == 0) {  // Loop made to support going back to menu and between options play, mode and highscore
-        startGame = navigateMainScreen(gameMode, difficulty);
-        // if the play option is chosen, navigate returns 1 and we start playing the game.
-    }
-    startGame = 0;
-    
-    delay(500);
-    playGame(gameMode, difficulty); // To do: Make sure we loop main screen after playing a game
-}
-
 int navigateMainScreen(int gameMode, int difficulty) {
+    display_clear();
     int option = 0;  
 
-    
+
     while (btn1() == 0) {    
         if (btn4() == 1) {
             option++;
@@ -56,17 +40,15 @@ int navigateMainScreen(int gameMode, int difficulty) {
     if (option == 0) {
         delay(200);
         display_clear();
-        return 1;
+        playGame(gameMode, difficulty);
     } else if (option == 1) {
         delay(200);
         display_clear();
         chooseMode(gameMode, difficulty);
-        return 0;
     } else if (option == 2) {
         delay(200);
         display_clear();
         highscore_menu();
-        return 0;
     } 
 }
 
@@ -120,6 +102,9 @@ void chooseMode(int gameMode, int difficulty) {
             }
         }
     }
+
+    delay(250);
+    navigateMainScreen(gameMode,difficulty);
 }
 
 /* Clear display to imitate a black offline screen */

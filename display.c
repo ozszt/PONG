@@ -237,6 +237,21 @@ void display_clear_page(int page1) {
 }
 
 /**
+ * clear_scoreboard
+ * Clears score_board in gamelogic.c
+ * Takes from clear page - Check if it works
+*/
+void clear_scoreboard(void) {	
+	int page = 0;
+	int column;
+
+	for (column = 58; column < 84; column++) {
+		screenArray[column][page] = 0;
+	}
+	display_update();
+}
+
+/**
  * display_line
  * Displays a line of pixels from x1 to z1, on line y1
 */

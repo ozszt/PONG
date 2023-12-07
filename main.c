@@ -64,13 +64,14 @@ void init_mcu(void)
 }
 
 int main(void) {
-
+    /* Initializations */
 	init_mcu();
 	display_init();
 	display_update();
 	portsinit();
-    navigateMainScreen();
-
+    highscore_init();
+    navigateMainScreen(1,0);
+    
 	/*while( 1 )
 	{
 	  playgame(); 

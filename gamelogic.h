@@ -14,6 +14,9 @@
 /* Change depending on difficulty?*/
 #define RACKET_HEIGHT 10
 
+/* Game speed*/
+int speed;
+
 /* Player 1 */
 int racket1_X;
 int racket1_Y;
@@ -34,7 +37,7 @@ int player2score;
 
 void playGame(int gameMode, int difficulty);
 void init_game(void);
-void multiplayergame(void);
+void multiplayergame(int difficulty);
 void singleplayergame(int difficulty);
 /* Direction 1 for up, -1 for down */
 void move_racket(int racket, int direction);

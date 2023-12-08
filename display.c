@@ -1,6 +1,7 @@
 /**
  * display.c
- *  Functions related to displaying on the basic I/O shield.
+ *  Functions related to displaying on the OLED graphical display of the basic I/O shield.
+ *  Note: Pixel (1,1) is on the top left corner of the display, 
  *  Includes original code by Fredrik Lundeval and Axel Isaksson, see file COPYING
  * 
  * Authors: Chloe Wabingga, Seerat Yasir
@@ -158,7 +159,7 @@ void display_pixel(int x1, int y1){
 }
 
 /**
- * Displays 2x2 ball with the top-right corner on (x,y)
+ * Displays 2x2 ball with the top-left corner on (x,y)
 */
 void display_ball(int x, int y){
 	display_pixel(x,y);

@@ -231,9 +231,14 @@ void move_racket(int racket, int direction) {
  * BUG: May sometimes reflect from the same angle
  */
 int ball_move(void) {
-    clear_ball(ball_X, ball_Y);
     prev_Y = ball_Y;
     float angle;
+
+    clear_ball(ball_X, ball_Y);
+    /* If ball hits the scoreboard, part of the scoreboard is cleared with the ball. Thus, we need to update it. */
+    if (ball_Y <= 4 && ball_X >= 57 && ball_Y <= 78) {
+        update_scoreboard();
+    }
 
     /* Ball hits left racket*/
     if (ball_X == 3) {   
@@ -273,7 +278,7 @@ int ball_move(void) {
     ball_X += speed_X;
 
     /* Correct bounce angle */
-    if ((count % 3) == 0)
+    /* if ((count % 3) == 0)
     {
         if (prev_Y >= ball_Y)
         {
@@ -284,7 +289,7 @@ int ball_move(void) {
             ball_Y += speed_Y;
         }
         
-    } 
+    } */ 
 
     display_ball(ball_X, ball_Y);
     return 0;
@@ -292,7 +297,8 @@ int ball_move(void) {
 
 /**
  *   Updates ball_Y direction based on how far from the center of the paddle the ball hits.
- *   The further away, the more extreme the angle */
+ *   The further away, the more extreme the angle 
+ */
 float speedYUpdate(int racket) {
     count  = 128;
 

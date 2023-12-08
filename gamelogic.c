@@ -32,8 +32,6 @@ void playGame(int gameMode, int difficulty) {
     } else if (gameMode == 1) {
         multiplayergame(speed);
     }
-
-    
 }
 
 void init_game(){
@@ -61,27 +59,29 @@ void init_game(){
 
     display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
-    display_ball(ball_X, ball_Y);
 
+    display_count_down();
+    display_ball(ball_X, ball_Y);
     update_scoreboard();
 }
+
 /* 
  * Function to display a countdown 
  */
-void count_down() {
-    display_clear();
+void display_count_down() {
+    clear_section(62, 14, 4, 4);
     display_string(62, 14, "3");
     delay(200);
-    display_clear();
+    clear_section(62, 14, 4, 4);
     display_string(62, 14, "2");
     delay(200);
-    display_clear();
+    clear_section(62, 14, 4, 4);
     display_string(62, 14, "1");
     delay(200);
-    display_clear();
+    clear_section(62, 14, 4, 4);
     display_string(58, 14, "GO!");
     delay(200);
-    display_clear();
+    clear_section(62, 14, 4, 4);
 }
 
 /*
@@ -92,8 +92,12 @@ void multiplayergame(int speed) {
     init_game();
 
     while(playerwinner == 0) {
-        update_scoreboard();
+        if(sw1() == 1) {
+            pause_game();
+        } 
+        
         playerwinner = ball_move();    // Returns 0 if ball is still in game
+
         /* Player 1*/
 	    if (btn4() == 1) {
 	        move_racket(1, 1);
@@ -122,9 +126,13 @@ void singleplayergame(int speed) {
     int playerwinner = 0;
     init_game();
 
-    while(playerwinner == 0) {
-        update_scoreboard();
+    while(playerwinner == 0) {        
+        if(sw1() == 1) {
+            pause_game();
+        } 
+
         playerwinner = ball_move();    // Returns 0 if ball is still in game
+
         /* Player 1*/
         if (btn4() == 1) {
             move_racket(1, 1);
@@ -222,6 +230,22 @@ void move_racket(int racket, int direction) {
             display_vertical(y + 1, full_racket + 1, x);
         }
     }   
+}
+
+/* A function that pauses the game until switch 1 is flicked back. */
+void pause_game(void) {
+    int y = 14;
+    int x = 42;
+
+    clear_section(x, y, 44, 4);
+    display_string(y, x, "Game Paused"); // takes up 44x4 pixels
+    
+    while(sw1() == 1) {
+        // do nothing but endlessly loop
+    }
+
+    clear_section(x, y, 44, 4);
+    display_count_down();
 }
 
 /* 
@@ -351,14 +375,15 @@ float speedYUpdate(int racket) {
 
 
 void update_scoreboard() {
-    clear_scoreboard();
     char scoreboard[3];
     sprintf(scoreboard, "%d:%d", player1.score, player2.score);
     /* make sure that : is always in the middle of the screen */
     if(player1.score < 10) {
+        clear_section(62, 1, 12, 4);
         display_string(62, 1, scoreboard);
     } else {
         display_string(58, 1, scoreboard);
+        clear_section(58, 1, 20, 4);
     }
 }
 

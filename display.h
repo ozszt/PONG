@@ -34,7 +34,7 @@ void display_clear_page(int page);
 void display_line(int x1,int z1, int y1);
 void display_vertical(int x1,int z1, int y1);
 void display_ball(int x, int y);
-void clear_ball(int x, int y);
+void clear_section(int x0, int y0, int x_len, int y_len);
 void clear_scoreboard(void);
 int check_if_pixel_is_lit(int x1, int y1);
 

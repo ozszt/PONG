@@ -37,6 +37,8 @@ int player2score;
 
 void playGame(int gameMode, int difficulty);
 void init_game(void);
+void display_count_down(void);
+void pause_game(void);
 void multiplayergame(int difficulty);
 void singleplayergame(int difficulty);
 /* Direction 1 for up, -1 for down */

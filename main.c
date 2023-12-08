@@ -64,10 +64,12 @@ void init_mcu(void)
 }
 
 int main(void) {
+    /* Initializations */
 	init_mcu();
 	display_init();
 	display_update();
 	portsinit();
-
-    navigateMainScreen(); 
+    highscore_init();
+    
+    navigate_main_screen(1,0);
 }

@@ -1,18 +1,18 @@
-/* Initialization of ports, buttons and timers */
+/**
+ * Initialization of ports, buttons and timers 
+ * Written by Seerat Y, Chloe W
+ * */
 
 #include "globalvars.h"
 
  /*
-SW1: pause game, endast enabled under spel. Uses RD8
-SW4: Mute/play sound - Always available. Uses RD11
-Jobba med interrupts med dessa, alt ta deras värde och använd det
+SW1: Pause game. Uses RD8
 
-BTN1: select/ player2 up. Uses RF1
+BTN1: select / confirm / player2 up. Uses RF1
 BTN2: next option / player2 down. Uses RD5
 BTN3: nav left / player1 down. Uses RD6
 BTN4: nav right / player1 up. Uses RD7
 
-For Oneplayer BTN1 and BTN2 must be blocked/ not read.
  */   
 
 void portsinit(void)

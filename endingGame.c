@@ -1,20 +1,17 @@
 /**
- * File containing different endings for the game modes and setting of a new highscore. 
- * Author: Seerat Yasir
- * Updated: 2023-11-26
+ * Functions for when a game has ended and scores need to be checked
+ * Written by Chloe W, Seerat Y
+ * Updated: 2023-12-08
 */
 
-// Om inte det går att konvertera int till string, ändra till två strings o välj mellan de.
-// Function to change int to String: ITOA (score, array, base)
-
 #include "globalvars.h"
-#include "menuHeader.h"
+#include "menu.h"
 
-void endGameMultiplayer(int player, int score);
-void endGameSingleplayer(int winner, int score);
+void endgame_multiplayer(int player, int score);
+void endgame_singleplayer(int winner, int score);
 
-
-void endGameMultiplayer(int player, int score) {
+/* Ending for multiplayer*/
+void endgame_multiplayer(int player, int score) {
     display_clear();
     char winnerText[50];
     char scoreToDisplay[50];
@@ -35,7 +32,8 @@ void endGameMultiplayer(int player, int score) {
     check_score();
 }
 
-void endGameSingleplayer(int player, int score) {
+/* Ending for singleplayer*/
+void endgame_singleplayer(int player, int score) {
     display_clear();
     char scoreToDisplay[50];
 
@@ -56,13 +54,13 @@ void endGameSingleplayer(int player, int score) {
             if (btn1() == 1)
             {
                 delay(10);
-                playGame(gameMode, difficulty);
+                play_game(gamemode, difficulty);
             }
 
             if (btn4() == 1)
             {
                 delay(10);
-                navigateMainScreen(1,0);
+                navigate_main_screen(gamemode,difficulty);
             }
         }
     } 

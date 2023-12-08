@@ -10,9 +10,9 @@
 #include "gamelogic.h"
 
 /* Difficulty and speed. May be changed */
-#define EASY_SPEED 8
-#define MEDIUM_SPEED 5
-#define HARD_SPEED 2
+#define EASY_SPEED 5
+#define MEDIUM_SPEED 4
+#define HARD_SPEED 3
 
 // Should a player score each time they hit the ball, or each time their opponent misses?
 // Should then the game be timed? Or max score? 
@@ -20,11 +20,11 @@
 // Called from menu.c
 void playGame(int gameMode, int difficulty) {
     if(difficulty == 0) {   // Easy
-        speed = 10;
+        speed = EASY_SPEED;
     } else if(difficulty == 1) {    // Medium
-        speed = 6;
-    } else if(difficulty == 0) {    // Hard
-        speed = 3;
+        speed = MEDIUM_SPEED;
+    } else if(difficulty == 2) {    // Hard
+        speed = HARD_SPEED;
     }
 
     if (gameMode == 0) {
@@ -55,8 +55,9 @@ void init_game(){
     // Ball starting values - zero indexed
     ball_X = 64;
     ball_Y = 16;
-    speed_X = 1;
-    speed_Y = 0; // Ball goes straight in the beginning
+    prev_Y = 16;
+    speed_X = -1;
+    speed_Y = 0; // Ball goes straight in the beginning'
 
     display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
@@ -91,7 +92,7 @@ void multiplayergame(int speed) {
     init_game();
 
     while(playerwinner == 0) {
-        //update_scoreboard();
+        update_scoreboard();
         playerwinner = ball_move();    // Returns 0 if ball is still in game
         /* Player 1*/
 	    if (btn4() == 1) {
@@ -120,7 +121,6 @@ void multiplayergame(int speed) {
 void singleplayergame(int speed) {
     int playerwinner = 0;
     init_game();
-    // TODO: DECLARE PLAYER 2 AS AI
 
     while(playerwinner == 0) {
         update_scoreboard();
@@ -133,16 +133,16 @@ void singleplayergame(int speed) {
             move_racket(1, -1);
         }
         
-        if (ball_X % speed == 0) { // Moves in a specific frequence
+        if (ball_X % speed == 0)
+        {
             ai_move();
         }
-      
         delay(speed);   // delay(speed); Där speed = 8 ger easy, speed = 5 medium och speed = 2 hard
     }     
   
     int highestScore = max(player1.score, player2.score); 
     winner.score = highestScore;
-    //endGameSingleplayer(playerwinner, highestScore);
+    endGameSingleplayer(playerwinner, highestScore);
     
 } 
 
@@ -152,19 +152,27 @@ void singleplayergame(int speed) {
  * Remains it's position if the ball is on eye-level to the racket.   
  */
 void ai_move(void) {
+    if (ball_Y < racket2_Y ) {
+        move_racket(2, 1);
+    }
+    
+    if (ball_Y + 1> racket2_Y + RACKET_HEIGHT) { 
+        move_racket(2, -1);
+    } // else remain position
+}
+
+/* void ai_move(void) {
     if (ball_Y < racket1_Y) {
         move_racket(2, 1);
     } else if (ball_Y + 1 > racket1_Y + RACKET_HEIGHT) { // bottom of the ball is lower than racket
         move_racket(2, -1);
     } // else remain position
-}
+} */
 
 /* Moves racket one pixel in desired direction */
 void move_racket(int racket, int direction) {
-    //delay(10);
     int x, y, full_racket;
     
-
     /* Move racket up by one pixel*/
     if (direction == 1)
     {
@@ -220,32 +228,30 @@ void move_racket(int racket, int direction) {
  * A heavy function which not only moves the ball, but also 
  * ends the game if the ball misses a paddle, as well as 
  * increments score if it hits.
+ * BUG: May sometimes reflect from the same angle
  */
 int ball_move(void) {
-    /* If a paddle is hit, increment speed with 1,5 in positive or negative x-direction */  
-    /* ball hits left racket */
-    
     clear_ball(ball_X, ball_Y);
+    prev_Y = ball_Y;
     float angle;
 
+    /* Ball hits left racket*/
     if (ball_X == 3) {   
         if (check_if_pixel_is_lit(1, ball_Y) == 1 || check_if_pixel_is_lit(1, ball_Y + 1) == 1) { 
-            angle = speedYUpdate(1);
-            speed_X *= -1.5;
-            speed_Y = ceil(angle) + 1;
+            speed_X *= -1;
+            speed_Y = speedYUpdate(1);
             player1.score++;
             update_scoreboard();
         } else { 
-            /* player 1 misses ball and player 2/ AI wins */
+            /* player 1 misses ball and player 2 / AI wins */
             return 2; 
         } 
     } 
     /* Ball hits right racket */
     else if (ball_X == 125) { 
         if (check_if_pixel_is_lit(127, ball_Y) == 1 || check_if_pixel_is_lit(127, ball_Y + 1) == 1) {  
-            angle = speedYUpdate(2);
-            speed_X *= -1.5;
-            speed_Y = ceil(angle) + 1;
+            speed_X *= -1;
+            speed_Y = speedYUpdate(2);
             player2.score++;
             update_scoreboard();
         } else {    
@@ -255,9 +261,8 @@ int ball_move(void) {
     }
 
     /* Ball hits upper or lower wall - it will bounce/mirror movement */
-    if (ball_Y <= 1 || ball_Y >= 32) { 
+    if (ball_Y <= 1 || ball_Y >= 30) { 
         speed_Y = -(speed_Y);
-        //speed_Y *= -1;
     }
 
     if (count > 0)
@@ -267,19 +272,30 @@ int ball_move(void) {
     /* New ball coordinates */    
     ball_X += speed_X;
 
+    /* Correct bounce angle */
     if ((count % 3) == 0)
     {
-        ball_Y += speed_Y;
+        if (prev_Y >= ball_Y)
+        {
+            ball_Y -= speed_Y;
+        }
+        else
+        {
+            ball_Y += speed_Y;
+        }
+        
     } 
+
     display_ball(ball_X, ball_Y);
     return 0;
 }
 
 /**
- *   Updates ball_Y speed/direction based on how far from the center of the paddle the ball hits.
- *   The further away, the the more extreme the angle */
+ *   Updates ball_Y direction based on how far from the center of the paddle the ball hits.
+ *   The further away, the more extreme the angle */
 float speedYUpdate(int racket) {
     count  = 128;
+
     float racketY;
     if (racket == 1)
     {
@@ -289,18 +305,42 @@ float speedYUpdate(int racket) {
     }
     
     /* Calculate how far from the center*/
-    float centerOffset = (racketY + (float)(RACKET_HEIGHT/2)) - ball_Y;
+    float centerOffset = (racketY + (float)(RACKET_HEIGHT/2)) - (float)ball_Y;
     /* Normalize */
     float normalizedOffset = centerOffset/(float)(RACKET_HEIGHT/2);
     /* Bounce angle*/
-    float trajectoryAngle = normalizedOffset * MAXTRAJECTORYANGLE;
-
-    if (trajectoryAngle < 0)
-    {
-        return -trajectoryAngle;
-    }
+    float trajectoryAngle = normalizedOffset * (float)MAXTRAJECTORYANGLE;
     
-    return trajectoryAngle;
+    float angle = -sin(trajectoryAngle);
+
+    int pixelUpdate = 0;
+
+    /* Update by 0, 1, or 2 pixels on the y-axis based on angle */
+    if (angle > 0)
+    {
+        if (angle < TWENTYTWODEG)
+        {
+            pixelUpdate = 1;
+        }
+        else if (angle > TWENTYTWODEG)
+        {
+            pixelUpdate = 2;
+        }   
+    }
+
+    else if (angle < 0)
+    {
+        if (angle < -TWENTYTWODEG)
+        {
+            pixelUpdate = 1;
+        }
+        else if (angle > -TWENTYTWODEG)
+        {
+            pixelUpdate = 2;
+        }
+    }       
+    
+    return pixelUpdate;
 }
 
 

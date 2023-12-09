@@ -141,7 +141,12 @@ void singleplayergame(int speed, int mode) {
             move_racket(1, -1);
         }
         
-        ai_move_mode(speed, mode);
+        /* Let AI only move when the ball is in its half of the court.
+        Note, om det påverkar hur bra ain spelar för mycket, ta bort. */
+        if (ball_Y >= 164 && speed_X == 1) {
+            ai_move_mode(speed, mode);
+        }
+
         delay(speed); 
     }     
   

@@ -71,5 +71,4 @@ int main(void) {
 	portsinit();
     highscore_init();
     display_black_screen();
-    //navigate_main_screen(1,0);
 }

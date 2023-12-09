@@ -323,3 +323,20 @@ void num32asc( char * s, int n )
   for( i = 28; i >= 0; i -= 4 )
     *s++ = "0123456789ABCDEF"[ (n >> i) & 15 ];
 }		
+
+/* Countdown, called from gamelogic.c */
+void count_down() {
+    display_clear();
+    display_string(62, 14, "3");
+    delay(400);
+    display_clear();
+    display_string(62, 14, "2");
+    delay(400);
+    display_clear();
+    display_string(62, 14, "1");
+    delay(400);
+    display_clear();
+    display_string(58, 14, "GO!");
+    delay(400);
+    display_clear();
+}

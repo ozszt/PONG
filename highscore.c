@@ -15,9 +15,16 @@ void check_score(){
     for(rank = 0; rank < 10; rank++){
         if (winner.score >= highscore_list[rank].score)
         {
+            delay(250);
             display_clear();
             display_string(16,16, "New highscore!");
-            delay(3000);
+            
+            while (btnclick() == 0)
+            {
+                winner_LED();
+            }
+            
+            LED_off();
             set_initials();
             update_score(rank);
             break;
@@ -159,13 +166,13 @@ void highscore_menu(){
         char rank[1];
 
         /* Scroll*/
-        if (btn3() == 1 && i < 9)
+        if (btn3() == 1 && i > 0)
         {
             i--;
             delay(250);
             display_clear();
         }
-        if (btn4() == 1 && i > 0)
+        if (btn4() == 1 && i < 10)
         {
             i++;
             delay(250);

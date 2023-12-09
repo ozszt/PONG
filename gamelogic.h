@@ -15,10 +15,8 @@
 
 /* 75 degrees in radian*/
 #define MAXTRAJECTORYANGLE 1.30899694 
-/* 33 degrees in radian */
-#define TWENTYTWODEG 0.575958653
-/* Change depending on difficulty?*/
 #define RACKET_HEIGHT 12
+#define PI 3.14159265359
 
 /* Game speed and difficulty*/
 #define EASY_SPEED 5
@@ -45,12 +43,13 @@ void play_game(int gamemode, int difficulty);
 void init_game(void);
 void multiplayergame(int speed);
 void singleplayergame(int difficulty);
-void ai_move(void);
+void ai_move_mode(int speed, int mode);
+void ai_move(int mode);
 void move_racket(int racket, int direction);
-/* Returns 0 if ball is in game, 1 if player 2 misses and 2 if player 1 misses ball */
 int ball_move(void);
 float speed_Y_update(int racket);
 void update_scoreboard(void);
+void pause_game(void);
 
 int max(int a, int b);
 int count;

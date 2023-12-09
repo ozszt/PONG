@@ -48,4 +48,15 @@ int sw4(void) {
   return (PORTD >> 11) & 0b1; // Read bit 12 of PORTD
 }
 
+/* Returns 1 if any of the buttons are clicked*/
+int btnclick (void){
+  if (btn1() == 1 || btn2() == 1 || btn3() == 1 || btn4() == 1)
+  {
+    return 1;
+  }
+  
+  return 0;
+}
+
+
 // void interuptinit(void); // For pause game

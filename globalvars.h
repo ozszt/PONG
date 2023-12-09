@@ -4,6 +4,9 @@
 */
 #include <stdint.h> 
 #include <pic32mx.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>  
 
 #ifndef GLOBALVARS_H
 #define GLOBALVARS_H

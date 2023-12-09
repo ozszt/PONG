@@ -20,15 +20,17 @@ void endgame_multiplayer(int player, int score) {
     sprintf(scoreToDisplay, "Score: %d", score);
 
     display_string(35, 16, "Game over!"); // Adjust so it is displayed in the middle
-    delay(3000);
+    delay(2000);
 
     display_clear();
     display_string(1, 1, winnerText);
     display_string(1, 12, scoreToDisplay);
-    
 
-    delay(3000);
-    display_clear();
+    while (btnclick() == 0 )
+    {
+        winner_LED();
+    }
+
     check_score();
 }
 
@@ -36,13 +38,14 @@ void endgame_multiplayer(int player, int score) {
 void endgame_singleplayer(int player, int score) {
     display_clear();
     char scoreToDisplay[50];
+    
+    display_string(32, 16, "Game over!"); // Adjust so it is displayed in the middle
 
-    display_string(35, 16, "Game over!"); // Adjust so it is displayed in the middle
     delay(2000);
 
     display_clear();
     if (player == 2) { 
-        display_string(35, 16, "You lost :(");
+        display_string(32, 16, "You lost :(");
     
         delay(2000);
         display_clear();
@@ -53,26 +56,36 @@ void endgame_singleplayer(int player, int score) {
             display_string(1,20,"BTN4: N  BTN1:Y");
             if (btn1() == 1)
             {
-                delay(10);
+                delay(100);
                 play_game(gamemode, difficulty);
             }
 
             if (btn4() == 1)
             {
-                delay(10);
+                delay(100);
                 navigate_main_screen(gamemode,difficulty);
             }
         }
     } 
     else {
-        display_string(35,16,"You won!!"); 
 
-        delay(2000);
+        while (btnclick() == 0)
+        {
+            display_string(32,16,"You won!!"); 
+            winner_LED();
+        }
+        
+        delay(250);
+
         display_clear();
         sprintf(scoreToDisplay, "Score: %d", score);
-        display_string(13, 16, "Score: ");
+        display_string(13, 16, scoreToDisplay);
 
-        delay(3000);
+        while (btnclick() == 0)
+        {    
+            LED_on();
+        }
+        
         check_score();
     }
 }

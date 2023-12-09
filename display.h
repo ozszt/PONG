@@ -37,6 +37,7 @@ void display_ball(int x, int y);
 void clear_ball(int x, int y);
 void quicksleep(int cyc);
 int check_if_pixel_is_lit(int x1, int y1);
+void count_down();
 
 /* Declare bitmap array containing font */
 extern const uint8_t const font[128*8];

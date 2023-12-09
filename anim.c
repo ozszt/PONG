@@ -1,11 +1,14 @@
 /**
  * Functions for display of the start screen 
 */
-#include "anim.h"
+
+
+#include "globalvars.h"
 
 void start_anim(void);
 void racket(void);
 void border_anim(void);
+void gameover_LED(void);
 
 void start_anim(){    
     delay(200);
@@ -103,4 +106,20 @@ void racket(){
     display_pixel(93,21);
     display_pixel(92,22);
     display_update();
+}
+
+void winner_LED(){
+    PORTE = 0b01010101;
+    delay(100);
+    PORTE = 0b10101010;
+    delay(100);
+}
+
+/* Why isn't TRISECLR working :(?*/
+void LED_off(){
+    PORTE = 0b00000000;
+}
+
+void LED_on(){
+    PORTE = 0b11111111;
 }

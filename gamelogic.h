@@ -21,12 +21,9 @@
 #define RACKET_HEIGHT 12
 
 /* Game speed and difficulty*/
-#define EASY_SPEED 9
+#define EASY_SPEED 5
 #define MEDIUM_SPEED 4
 #define HARD_SPEED 3
-int speed;
-
-/* Game speed*/
 int speed;
 
 /* Player 1 */
@@ -38,20 +35,17 @@ int racket2_Y;
 
 /* Ball coordinates */
 int ball_X;
-float ball_Y;
+int ball_Y;
 /* Ball speed */
 int speed_X;
-float speed_Y;
-//float prev_Y;
+int speed_Y;
+int prev_Y;
 
-void play_game(int gamemode, int difficulty, int aimode);
+void play_game(int gamemode, int difficulty);
 void init_game(void);
-void pause_game(void);
-void multiplayergame(int difficulty);
-void singleplayergame(int difficulty, int mode);
-void ai_move_mode(int speed, int mode);
-void ai_move();
-/* Direction 1 for up, -1 for down */
+void multiplayergame(int speed);
+void singleplayergame(int difficulty);
+void ai_move(void);
 void move_racket(int racket, int direction);
 /* Returns 0 if ball is in game, 1 if player 2 misses and 2 if player 1 misses ball */
 int ball_move(void);
@@ -59,6 +53,7 @@ float speed_Y_update(int racket);
 void update_scoreboard(void);
 
 int max(int a, int b);
+int count;
 
 #endif
 

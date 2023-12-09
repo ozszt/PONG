@@ -8,7 +8,6 @@
 
 int gamemode; // 0 = singleplayer (vs AI), 1 = multiplayer 
 int difficulty; // 0 = easy, 1 = medium, 2 = hard
-int ai_mode;
 
 //void display_start_screen(void);
 int navigate_main_screen(int gamemode, int difficulty);

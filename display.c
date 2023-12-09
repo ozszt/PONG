@@ -159,45 +159,15 @@ void display_ball(int x, int y){
 	display_update();
 }
 
-
-/* Countdown */
-void display_countdown() {
-    display_clear();
-    display_string(62, 14, "3");
-    delay(400);
-    display_clear();
-    display_string(62, 14, "2");
-    delay(400);
-    display_clear();
-    display_string(62, 14, "1");
-    delay(400);
-    display_clear();
-    display_string(58, 14, "GO!");
-    delay(400);
-    display_clear();
-}
-
 /* Remove the ball from display */
 void clear_ball(int x, int y) {
-	clear_section(x, y, 2, 2);
-}
+	if(x > 1 && x < 127) { // Because ball is 2 pixels wide
+		display_clear_pixel(x,y);
+		display_clear_pixel(x+1,y);
+		display_clear_pixel(x,y+1);
+		display_clear_pixel(x+1,y+1);
+	}
 
-/* 
- * A function that clears a section on the display. 
- * y0 and x0 are the starting coordinates, and y_len
- * and x_len how big of a section we want to clear.
- */
-void clear_section(int x0, int y0, int x_len, int y_len) {
-	int y_last = y_len-1;
-	int x_last = x_len-1;
-	int y;
-    int x;
-
-    for (y = y0; y <= y_last; y++) {
-        for (x = x0; x <= x_last; x++) {
-            display_clear_pixel(x, y);
-        }
-    }
 	display_update();
 }
 

@@ -91,29 +91,7 @@ void choose_mode(int gamemode, int difficulty) {
 
     if (gamemode == 0)
     {   
-        while (btn1() == 0) { 
-            if (btn4() == 1) {
-                ai_mode++;
-                ai_mode = ai_mode % 2;
-                delay(250);
-                display_clear();
-            }
-            
-            display_string(1, 1, "AI game-mode: ");
-            display_string(1, 13, "Interactive");
-            display_string(1, 23, "Speed");
-
-            if (ai_mode == 0) {  // light up right option by underlining it
-                display_line(2, 30, 21);
-            } else if (ai_mode == 1) {  
-                display_line(2, 30, 31);                
-            }
-        }
-
-        display_clear();
-        delay(200);
-        
-        while (btn1() == 0) {
+        while (btn1() == 0) {    
             if (btn4() == 1) {
                 difficulty++;
                 difficulty = difficulty % 3; 
@@ -121,11 +99,7 @@ void choose_mode(int gamemode, int difficulty) {
                 display_clear();
             }
 
-            if (ai_mode == 0) { // smart ai
-                display_string(1, 1, "Difficulty level: ");
-            } else {
-                display_string(1, 1, "Speed level: "); // Unbeatable ai, speed round
-            }
+            display_string(1, 1, "Difficulty level: ");
             display_string(1, 13, "Easy");
             display_string(64,16, "Medium");
             display_string(1, 23, "Hard");

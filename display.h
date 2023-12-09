@@ -22,7 +22,6 @@
 
 
 /* Declare display-related functions from display.c */
-void display_countdown();
 void display_init(void);
 void display_string(int x,int y, char *s);
 void display_update();
@@ -35,8 +34,6 @@ void clear_scoreboard(void);
 void display_line(int x1,int z1, int y1);
 void display_vertical(int x1,int z1, int y1);
 void display_ball(int x, int y);
-void clear_section(int x0, int y0, int x_len, int y_len);
-void clear_scoreboard(void);
 void clear_ball(int x, int y);
 void quicksleep(int cyc);
 int check_if_pixel_is_lit(int x1, int y1);
@@ -48,7 +45,6 @@ extern char textbuffer[16];
 
 char textbuffer[16];
 
-/* Each char is represented as a 8x7 pixel block*/
 const uint8_t const font[] = {
 	0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,

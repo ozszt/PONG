@@ -21,8 +21,8 @@ void start_anim(){
     {
         if (btn1() == 1 || btn2() == 1 || btn3() == 1 || btn4() == 1)
         {
-            delay(300);
-            navigate_main_screen(0,0);
+            delay(200);
+            navigate_main_screen(1,0);
         }
     }
 }

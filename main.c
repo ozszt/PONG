@@ -70,7 +70,7 @@ int main(void) {
 	display_update();
 	portsinit();
     highscore_init();
-    navigateMainScreen(1,0);
+    navigateMainScreen(1,0,0);
     
 	/*while( 1 )
 	{

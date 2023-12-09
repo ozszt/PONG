@@ -50,6 +50,7 @@ void quicksleep(int cyc);
 
 char textbuffer[16];
 
+/* Each char is represented as a 8x7 pixel block*/
 const uint8_t const font[] = {
 	0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,

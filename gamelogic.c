@@ -69,19 +69,19 @@ void init_game(){
  * Function to display a countdown 
  */
 void display_count_down() {
-    clear_section(62, 14, 4, 4);
-    display_string(62, 14, "3");
+    clear_section(60, 12, 8, 7);
+    display_string(60, 12, "3");
     delay(200);
-    clear_section(62, 14, 4, 4);
-    display_string(62, 14, "2");
+    clear_section(60, 12, 8, 7);
+    display_string(60, 12, "2");
     delay(200);
-    clear_section(62, 14, 4, 4);
-    display_string(62, 14, "1");
+    clear_section(60, 12, 8, 7);
+    display_string(60, 12, "1");
     delay(200);
-    clear_section(62, 14, 4, 4);
-    display_string(58, 14, "GO!");
+    clear_section(60, 12, 8, 7);
+    display_string(52, 12, "GO!");
     delay(200);
-    clear_section(62, 14, 4, 4);
+    clear_section(52, 12, 8, 7);
 }
 
 /*
@@ -234,17 +234,17 @@ void move_racket(int racket, int direction) {
 
 /* A function that pauses the game until switch 1 is flicked back. */
 void pause_game(void) {
-    int y = 14;
-    int x = 42;
+    int y = 12;
+    int x = 20;
 
-    clear_section(x, y, 44, 4);
-    display_string(y, x, "Game Paused"); // takes up 44x4 pixels. May need to be changed
+    clear_section(x, y, 88, 7);
+    display_string(y, x, "Game Paused"); // takes up 88x7 pixels?
     
     while(sw1() == 1) {
         // do nothing but endlessly loop
     }
 
-    clear_section(x, y, 44, 4);
+    clear_section(x, y, 88, 7);
     display_count_down();
 }
 
@@ -376,14 +376,14 @@ float speedYUpdate(int racket) {
 
 void update_scoreboard() {
     char scoreboard[3];
-    sprintf(scoreboard, "%d:%d", player1.score, player2.score);
+    sprintf(scoreboard, "%d:%d", player1.score, player2.score); 
     /* make sure that : is always in the middle of the screen */
     if(player1.score < 10) {
-        clear_section(62, 1, 12, 4);
-        display_string(62, 1, scoreboard);
+        clear_section(52, 1, 24, 7);
+        display_string(52, 1, scoreboard);
     } else {
-        display_string(58, 1, scoreboard);
-        clear_section(58, 1, 20, 4);
+        clear_section(44, 1, 40, 7);
+        display_string(44, 1, scoreboard);
     }
 }
 

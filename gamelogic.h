@@ -26,10 +26,11 @@ int racket2_Y;
 
 /* Ball koordinates */
 int ball_X;
-int ball_Y;
+float ball_Y;
 /* Ball speed */
 int speed_X;
-int speed_Y;
+float speed_Y;
+//float prev_Y;
 
 /* Scores */
 int player1score;

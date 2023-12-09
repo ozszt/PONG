@@ -55,7 +55,7 @@ void init_game(){
     ball_Y = 16;
     prev_Y = 16;
     speed_X = -1;
-    speed_Y = 0; // Ball goes straight in the beginning'
+    speed_Y = 0; // Ball goes straight in the beginning
 
     display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
@@ -145,6 +145,7 @@ void singleplayergame(int speed) {
         {
             ai_move();
         }
+
         delay(speed);   // delay(speed); Där speed = 8 ger easy, speed = 5 medium och speed = 2 hard
     }     
   
@@ -254,18 +255,17 @@ void pause_game(void) {
  * BUG: May sometimes reflect from the same angle
  */
 int ball_move(void) {
-    prev_Y = ball_Y;
     float angle;
 
     clear_ball(ball_X, ball_Y);
     /* If ball hits the scoreboard, part of the scoreboard is cleared with the ball. Thus, we need to update it. */
-    if (ball_Y <= 7 && ball_X >= 43 && ball_Y <= 84) {
+    if (ball_Y <= 7 && ball_X >= 43 && ball_X <= 84) {
         update_scoreboard();
     }
 
-    /* Ball hits left racket*/
-    if (ball_X == 3) {   
-        if (check_if_pixel_is_lit(1, ball_Y) == 1 || check_if_pixel_is_lit(1, ball_Y + 1) == 1) { 
+    /* Ball hits left racket */
+    if (ball_X == 2) {   
+        if (check_if_pixel_is_lit(1, ball_Y) == 1 || check_if_pixel_is_lit(1, ball_Y + 1) == 1) { // because ball is 2 pixel wide 
             speed_X *= -1;
             speed_Y = speedYUpdate(1);
             player1.score++;
@@ -289,16 +289,18 @@ int ball_move(void) {
     }
 
     /* Ball hits upper or lower wall - it will bounce/mirror movement */
-    if (ball_Y <= 1 || ball_Y >= 30) { 
+    if (ball_Y <= 1 || ball_Y >= 32) { // Var >= 30
         speed_Y = -(speed_Y);
     }
 
-    if (count > 0)
+    /* if (count > 0)
     {
         count--;
-    }
+    } */
+
     /* New ball coordinates */    
     ball_X += speed_X;
+    ball_Y += speed_Y;
 
     /* Correct bounce angle */
     /* if ((count % 3) == 0)
@@ -314,16 +316,17 @@ int ball_move(void) {
         
     } */ 
 
-    display_ball(ball_X, ball_Y);
+    display_ball((int)ball_X, (int)ball_Y);
     return 0;
 }
 
 /**
- *   Updates ball_Y direction based on how far from the center of the paddle the ball hits.
+ *   Returns a float of y's new movement per pixel movement in x-axis. 
+ *   Value/direction is based on how far from the center of the paddle the ball hits.
  *   The further away, the more extreme the angle 
  */
 float speedYUpdate(int racket) {
-    count  = 128;
+    //count = 128;
 
     float racketY;
     if (racket == 1)
@@ -334,17 +337,25 @@ float speedYUpdate(int racket) {
     }
     
     /* Calculate how far from the center*/
-    float centerOffset = (racketY + (float)(RACKET_HEIGHT/2)) - (float)ball_Y;
-    /* Normalize */
+    float centerOffset = (racketY + (float)(RACKET_HEIGHT/2)) - ball_Y; // between -4 to 5 if we think in pixels
+    /* Normalize, range [-1, 1] where -1 is the bottom of the racket, 0 the center, and 1 the top. */
     float normalizedOffset = centerOffset/(float)(RACKET_HEIGHT/2);
     /* Bounce angle*/
-    float trajectoryAngle = normalizedOffset * (float)MAXTRAJECTORYANGLE;
+    float trajectoryAngle = normalizedOffset * (float)MAXTRAJECTORYANGLE; // Maxtraj är -90 till 90 grader
     
-    float angle = -sin(trajectoryAngle);
+    /* Motsvarande y and x coordinates from the bounce when hypothenusa = 1 */
+    float y_prem = -sin(trajectoryAngle); 
+    float x_prem = cos(trajectoryAngle);
 
-    int pixelUpdate = 0;
+    /* Calculate movement in y when x moves 1 pixel */
+    float x_rest = 1/x_prem; // x förlängningsfaktor för att få x = 1
+    float y_correct = y_prem*x_rest; // because of sides being divisible
 
-    /* Update by 0, 1, or 2 pixels on the y-axis based on angle */
+    return y_correct;
+
+    /* int pixelUpdate = 0;
+
+    // Update by 0, 1, or 2 pixels on the y-axis based on angle
     if (angle > 0)
     {
         if (angle < TWENTYTWODEG)
@@ -368,8 +379,8 @@ float speedYUpdate(int racket) {
             pixelUpdate = 2;
         }
     }       
-    
     return pixelUpdate;
+    */
 }
 
 

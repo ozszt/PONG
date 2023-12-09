@@ -146,7 +146,7 @@ void singleplayergame(int speed) {
             ai_move();
         }
 
-        delay(speed);   // delay(speed); Där speed = 8 ger easy, speed = 5 medium och speed = 2 hard
+        delay(speed); 
     }     
   
     int highestScore = max(player1.score, player2.score); 
@@ -264,7 +264,7 @@ int ball_move(void) {
     }
 
     /* Ball hits left racket */
-    if (ball_X == 2) {   
+    if (ball_X == 2 || ball_X == 1) {   
         if (check_if_pixel_is_lit(1, ball_Y) == 1 || check_if_pixel_is_lit(1, ball_Y + 1) == 1) { // because ball is 2 pixel wide 
             speed_X *= -1;
             speed_Y = speedYUpdate(1);
@@ -275,8 +275,8 @@ int ball_move(void) {
             return 2; 
         } 
     } 
-    /* Ball hits right racket */
-    else if (ball_X == 125) { 
+    /* Ball hits right racket or it's edge from y direction */
+    else if (ball_X == 125 || ball_X == 126) { 
         if (check_if_pixel_is_lit(127, ball_Y) == 1 || check_if_pixel_is_lit(127, ball_Y + 1) == 1) {  
             speed_X *= -1;
             speed_Y = speedYUpdate(2);
@@ -286,7 +286,7 @@ int ball_move(void) {
             /* player 2 misses ball and player 1 wins */
             return 1; 
         }
-    }
+    } 
 
     /* Ball hits upper or lower wall - it will bounce/mirror movement */
     if (ball_Y <= 1 || ball_Y >= 32) { // Var >= 30
@@ -337,15 +337,15 @@ float speedYUpdate(int racket) {
     }
     
     /* Calculate how far from the center*/
-    float centerOffset = (racketY + (float)(RACKET_HEIGHT/2)) - ball_Y; // between -4 to 5 if we think in pixels
+    float centerOffset = (racketY + (float)(RACKET_HEIGHT/2)) - ball_Y;
     /* Normalize, range [-1, 1] where -1 is the bottom of the racket, 0 the center, and 1 the top. */
     float normalizedOffset = centerOffset/(float)(RACKET_HEIGHT/2);
-    /* Bounce angle*/
-    float trajectoryAngle = normalizedOffset * (float)MAXTRAJECTORYANGLE; // Maxtraj är -90 till 90 grader
+    /* Bounce angle. Think of enhetscirkeln */
+    float bounceAngle = normalizedOffset * (float)MAXTRAJECTORYANGLE; // Maxtraj är -90 till 90 grader
     
     /* Motsvarande y and x coordinates from the bounce when hypothenusa = 1 */
-    float y_prem = -sin(trajectoryAngle); 
-    float x_prem = cos(trajectoryAngle);
+    float y_prem = -sin(bounceAngle); 
+    float x_prem = cos(bounceAngle);
 
     /* Calculate movement in y when x moves 1 pixel */
     float x_rest = 1/x_prem; // x förlängningsfaktor för att få x = 1

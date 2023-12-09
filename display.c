@@ -3,27 +3,19 @@
  *  Functions related to displaying on the basic I/O shield.
  *  Includes original code by Fredrik Lundeval and Axel Isaksson, see file COPYING
  * 
- * Authors: Chloe Wabingga, Seerat Yasir
- * Last modified: 2023-11-29
+ *  Written by:
+ * 		 		Chloe Wabingga, Seerat Yasir
+ * Last modified: 2023-12-09
  *  
 */
 #include "display.h"
-#include <math.h>
-
-#define DISPLAY_CHANGE_TO_COMMAND_MODE (PORTFCLR = 0x10)
-#define DISPLAY_CHANGE_TO_DATA_MODE (PORTFSET = 0x10)
 
 /* 128 bytes x 4 pages */
 static uint8_t screenArray[128][4];
 
-
-/* Needs a function that receives and sends one byte of data over SPI to the i/o shield */
-/* Follow the pseudocode from the ChipKIT Basic I/O Shield Reference Manual, which uses SPI2 */
-
 /**
  * Initialize the display
- * Written by Fredrik Lundvall & Axel Isaksson
- * Comments by Chloe Wabingga
+ * Written by Fredrik Lundvall, Axel Isaksson
 */
 void display_init(void) {
     DISPLAY_CHANGE_TO_COMMAND_MODE;
@@ -56,7 +48,6 @@ void display_init(void) {
 }
 
 /**
- * 1 if pixel, 2 if string
  * Original code by Fredrik Lundvall & Axel Isaksson
  * Modified by Chloe Wabingga
 */
@@ -77,7 +68,6 @@ void display_update(void) {
 		spi_send_recv(0x10);
 		
 		DISPLAY_CHANGE_TO_DATA_MODE;
-		
 		
 		/* Send byte to SPI */
 		for(curColumn = 0; curColumn < 128; curColumn++) {
@@ -122,7 +112,7 @@ void display_string(int x, int y, char *s) {
 
 			for (row = 0; row < 8; row++)
 			{
-				/* Check if any pixels are to be set */
+				/* Check if any pixels on the column should be turned on */
 				if ((pixel >> row) & 0x1)
 				{
 					display_pixel(x+8*chara+col,y+row);
@@ -135,7 +125,7 @@ void display_string(int x, int y, char *s) {
 
 /**
  * display_pixel - Helper method
- * BUG: can only go up to y = 31, x = 127
+ * BUG: can only go up to y = 31, x = 127, probably due to the -1 in code line 136-137?
 */
 void display_pixel(int x1, int y1){
 	/* Check if valid coordinates */
@@ -169,19 +159,19 @@ void display_ball(int x, int y){
 	display_update();
 }
 
+/* Remove the ball from display */
 void clear_ball(int x, int y) {
-	if(x > 1 && x < 127) { // Because ball is 2 pixel wide
+	if(x > 1 && x < 127) { // Because ball is 2 pixels wide
 		display_clear_pixel(x,y);
 		display_clear_pixel(x+1,y);
 		display_clear_pixel(x,y+1);
 		display_clear_pixel(x+1,y+1);
 	}
+
+	display_update();
 }
 
-/**
- * display_clear
- * Clears the entire display
-*/
+/* Clear the entire display screen */
 void display_clear(void) {
 	int page, column;
 	
@@ -194,9 +184,7 @@ void display_clear(void) {
 	display_update();
 }
 
-/** display_clear_pixel
- * Display a single pixel on the specified coordinate (x,y).
-*/
+/* Clear a single pixel on the specified coordinate (x,y) */
 void display_clear_pixel(int x1, int y1){
 	/* Check if valid coordinates */
     if(x1 <= 0 || x1 >= 128 || y1 <= 0 || y1 >= 32)
@@ -218,10 +206,7 @@ void display_clear_pixel(int x1, int y1){
 	display_update();
 }
 
-/**
- * display_clear_page
- * Clears all set pixels on the specified page.
-*/
+/* Clears all set pixels on the specified page */
 void display_clear_page(int page1) {
 	/* Check if valid number */
 	if (page1 > 4 || page1 < 0)
@@ -241,13 +226,12 @@ void display_clear_page(int page1) {
 /**
  * clear_scoreboard
  * Clears score_board in gamelogic.c
- * Takes from clear page - Check if it works
 */
 void clear_scoreboard(void) {	
 	int page = 0;
 	int column;
 
-	for (column = 58; column < 79; column++) {
+	for (column = 58; column < 84; column++) {
 		screenArray[column][page] = 0;
 	}
 	display_update();
@@ -264,17 +248,6 @@ void display_line(int x1,int z1, int y1){
 		display_pixel(x1,y1);
 	}
 
-	/* int x = x1 - 1;
-	int z = z1 - 1;
-	int y = y1 - 1;
-
-	int bit_offset = y % 8;                 
-    int page  = y / 8; 
-
-	for (x; x < z; x++)
-	{
-		screenArray[x][page] |= 0x1 << bit_offset;
-	} */
 	display_update();
 }
 
@@ -311,6 +284,7 @@ int check_if_pixel_is_lit(int x1, int y1) {
     // Check if the corresponding bit is set in the screenArray
     return (screenArray[x][page] >> bit_offset) & 0x1;
 }
+
 
 /* quicksleep:  A simple function to create a small delay. Very inefficient use of computing resources,
    but very handy in some special cases.

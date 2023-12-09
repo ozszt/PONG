@@ -70,6 +70,6 @@ int main(void) {
 	display_update();
 	portsinit();
     highscore_init();
-    
-    navigate_main_screen(1,0);
+    display_black_screen();
+    //navigate_main_screen(1,0);
 }

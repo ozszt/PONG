@@ -16,21 +16,20 @@ int navigate_main_screen(int gamemode, int difficulty) {
     display_clear();
     int option = 0;  
 
-
     while (btn1() == 0) {    
         if (btn4() == 1) {
             option++;
-            option = option % 4;
-            delay(200);
+            option = option % 3;
+            delay(250);
             display_clear();
         }
-
+        
         display_string(1, 1, "Play");
         display_string(1, 13, "Modes");
         display_string(1, 23, "Highscores");
-        
+
         if (option == 0) {  // Light up right option by underlining it
-            display_line(1, 30, 9);
+            display_line(1, 32, 9);
         } else if (option == 1) {  
             display_line(1, 42, 21);
         } else if (option == 2) {  
@@ -58,11 +57,6 @@ int navigate_main_screen(int gamemode, int difficulty) {
         display_clear();
         highscore_menu();
     } 
-    /* 'Close' the game */
-    else if (option == 3)
-    {
-        /* code */
-    }
     
 }
 
@@ -125,7 +119,17 @@ void choose_mode(int gamemode, int difficulty) {
 }
 
 /* Clear display to imitate a black offline screen */
-void display_end_screen() {
+void display_black_screen() {
     display_clear();
+
+    while (1)
+    {
+        if (btn1() == 1 || btn2() == 1 || btn3() == 1 || btn4() == 1)
+        {
+            delay(300);
+            start_anim();
+        }
+    }
+    
 }
 

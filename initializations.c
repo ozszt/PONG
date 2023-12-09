@@ -1,19 +1,18 @@
 /**
- * Initialization of ports, buttons and timers 
+ * Initialization of ports, buttons, switches and LEDs
  * Written by Seerat Y, Chloe W
  * */
 
 #include "globalvars.h"
 
- /*
-SW1: Pause game. Uses RD8
+/**SW1: Pause game. Uses RD8
 
 BTN1: select / confirm / player2 up. Uses RF1
 BTN2: next option / player2 down. Uses RD5
 BTN3: nav left / player1 down. Uses RD6
 BTN4: nav right / player1 up. Uses RD7
-
  */   
+
 
 void portsinit(void)
 {

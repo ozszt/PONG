@@ -13,4 +13,4 @@ int difficulty; // 0 = easy, 1 = medium, 2 = hard
 int navigate_main_screen(int gamemode, int difficulty);
 void choose_mode(int gamemode, int difficulty);
 void play_game(int gamemode, int difficulty);
-void display_end_screen(void);
+void display_black_screen(void);

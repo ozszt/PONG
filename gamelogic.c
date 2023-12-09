@@ -151,7 +151,6 @@ void singleplayergame(int speed) {
     int highestScore = max(player1.score, player2.score); 
     winner.score = highestScore;
     endGameSingleplayer(playerwinner, highestScore);
-    
 } 
 
 /* 
@@ -260,7 +259,7 @@ int ball_move(void) {
 
     clear_ball(ball_X, ball_Y);
     /* If ball hits the scoreboard, part of the scoreboard is cleared with the ball. Thus, we need to update it. */
-    if (ball_Y <= 4 && ball_X >= 57 && ball_Y <= 78) {
+    if (ball_Y <= 7 && ball_X >= 43 && ball_Y <= 84) {
         update_scoreboard();
     }
 

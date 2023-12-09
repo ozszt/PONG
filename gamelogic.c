@@ -18,7 +18,7 @@
 // Should then the game be timed? Or max score? 
 
 // Called from menu.c
-void playGame(int gameMode, int difficulty) {
+void playGame(int gameMode, int difficulty, int ai_mode) {
     if(difficulty == 0) {   // Easy
         speed = EASY_SPEED;
     } else if(difficulty == 1) {    // Medium
@@ -28,7 +28,7 @@ void playGame(int gameMode, int difficulty) {
     }
 
     if (gameMode == 0) {
-        singleplayergame(speed);
+        singleplayergame(speed, ai_mode);
     } else if (gameMode == 1) {
         multiplayergame(speed);
     }
@@ -53,7 +53,7 @@ void init_game(){
     // Ball starting values - zero indexed
     ball_X = 64;
     ball_Y = 16;
-    prev_Y = 16;
+    //prev_Y = 16;
     speed_X = -1;
     speed_Y = 0; // Ball goes straight in the beginning
 
@@ -122,7 +122,7 @@ void multiplayergame(int speed) {
     endGameMultiplayer(playerwinner, highestScore);
 }   
 
-void singleplayergame(int speed) {
+void singleplayergame(int speed, int mode) {
     int playerwinner = 0;
     init_game();
 
@@ -141,11 +141,7 @@ void singleplayergame(int speed) {
             move_racket(1, -1);
         }
         
-        if (ball_X % speed == 0)
-        {
-            ai_move();
-        }
-
+        ai_move_mode(speed, mode);
         delay(speed); 
     }     
   
@@ -154,17 +150,34 @@ void singleplayergame(int speed) {
     endGameSingleplayer(playerwinner, highestScore);
 } 
 
+void ai_move_mode(int speed, int mode) {
+    if (mode == 0) {    // beatable ai
+        if (ball_X % speed == 0) { // alt ändra mod eft speeds är för nära för satt ai ska bli smartare
+            ai_move(mode);
+        }
+    } else if(mode == 1) {  // unbeatable ai
+        ai_move(mode); 
+    }   
+}
+
 /* 
  * AI movement. Is called less or more frequently depending on the difficulty of the game,
  * and moves up if the balls location is over the racket and down if the ball is lower.
  * Remains it's position if the ball is on eye-level to the racket.   
  */
-void ai_move(void) {
-    if (ball_Y < racket2_Y ) {
+void ai_move(int mode) {
+    int ball_Y_position;
+    if (mode == 0) {
+        ball_Y_position = ball_Y;
+    } else {
+        ball_Y_position = (int)(ball_Y + speed_Y);   // predict ball's next move
+    }
+
+    if (ball_Y_position < racket2_Y ) {
         move_racket(2, 1);
     }
     
-    if (ball_Y + 1> racket2_Y + RACKET_HEIGHT) { 
+    if (ball_Y_position + 1 > racket2_Y + RACKET_HEIGHT) { 
         move_racket(2, -1);
     } // else remain position
 }

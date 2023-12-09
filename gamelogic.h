@@ -42,6 +42,8 @@ void display_count_down(void);
 void pause_game(void);
 void multiplayergame(int difficulty);
 void singleplayergame(int difficulty);
+void ai_move_mode(int speed, int mode);
+void ai_move(int mode);
 /* Direction 1 for up, -1 for down */
 void move_racket(int racket, int direction);
 /* Returns 0 if ball is in game, 1 if player 2 misses and 2 if player 1 misses ball */
@@ -51,13 +53,6 @@ float speedYUpdate(int racket);
 void updateScore(void);
 
 int max(int a, int b);
-
-/* Following functions are made with the help of ChatGPT */
-float atan2(float y, float x);
-float atan(float x);
-int factorial(int n);
-float power(float base, int exponent);
-float sin(float x);
 
 #endif
 

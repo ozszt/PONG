@@ -1,24 +1,20 @@
 /**
  *  gamelogic.
  *  Core logic of the ping pong game that is unrelated to the ChipKit UNO32 and other hardwares.
- *  Author: Seerat Yasir 
- *  Modified by: Chloe Wabingga 
- *  Last updated: 2023-12-01
+ *  Written by Seerat Yasir, Chloe Wabingga 
+ *  Last updated: 2023-12-08
 */
-#include <stdlib.h>
 #include "globalvars.h"
 #include "gamelogic.h"
 
 /* Difficulty and speed. May be changed */
-#define EASY_SPEED 5
-#define MEDIUM_SPEED 4
-#define HARD_SPEED 3
 
 // Should a player score each time they hit the ball, or each time their opponent misses?
 // Should then the game be timed? Or max score? 
 
-// Called from menu.c
-void playGame(int gameMode, int difficulty, int ai_mode) {
+
+/* Start game based on settings. Called from menu.c */
+void play_game(int gamemode, int difficulty, int ai_mode) {
     if(difficulty == 0) {   // Easy
         speed = EASY_SPEED;
     } else if(difficulty == 1) {    // Medium
@@ -27,15 +23,17 @@ void playGame(int gameMode, int difficulty, int ai_mode) {
         speed = HARD_SPEED;
     }
 
-    if (gameMode == 0) {
+    if (gamemode == 0) {
         singleplayergame(speed, ai_mode);
-    } else if (gameMode == 1) {
+    } else if (gamemode == 1) {
         multiplayergame(speed);
     }
 }
 
+/* Initialize game */
 void init_game(){
     display_clear();
+
     // Players
     strcpy(&player1.name,"");
     player1.score = 0;
@@ -50,7 +48,7 @@ void init_game(){
     racket2_X = 127;
     racket2_Y = (32-RACKET_HEIGHT)/2;
 
-    // Ball starting values - zero indexed
+    // Ball starting values 
     ball_X = 64;
     ball_Y = 16;
     //prev_Y = 16;
@@ -60,37 +58,18 @@ void init_game(){
     display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
 
-    display_count_down();
+    display_countdown();
     display_ball(ball_X, ball_Y);
     update_scoreboard();
 }
 
-/* 
- * Function to display a countdown 
- */
-void display_count_down() {
-    clear_section(60, 12, 8, 7);
-    display_string(60, 12, "3");
-    delay(200);
-    clear_section(60, 12, 8, 7);
-    display_string(60, 12, "2");
-    delay(200);
-    clear_section(60, 12, 8, 7);
-    display_string(60, 12, "1");
-    delay(200);
-    clear_section(60, 12, 8, 7);
-    display_string(52, 12, "GO!");
-    delay(200);
-    clear_section(52, 12, 8, 7);
-}
 
-/*
-Function for a multiplayer game. 
-*/
+/* Function for multiplayer game. */
 void multiplayergame(int speed) {
-    int playerwinner = 0;
     init_game();
+    int playerwinner = 0;
 
+    /* Game loop until a winner has been declared */
     while(playerwinner == 0) {
         if(sw1() == 1) {
             pause_game();
@@ -105,6 +84,7 @@ void multiplayergame(int speed) {
         if (btn3() == 1) {
             move_racket(1, -1);
         }
+
         /* Player 2*/
         if (btn2() == 1) {
             move_racket(2, 1);
@@ -115,13 +95,13 @@ void multiplayergame(int speed) {
         delay(speed);
     }
 
-
-    // Because each player gets 1 point each hit. May be changed if scoring is done in other ways.
+    /* Get the highest score, will always be the winning player */
     int highestScore = max(player1.score, player2.score); 
     winner.score = highestScore;
-    endGameMultiplayer(playerwinner, highestScore);
+    endgame_multiplayer(playerwinner, highestScore);
 }   
 
+/* Function for singleplayer game*/
 void singleplayergame(int speed, int mode) {
     int playerwinner = 0;
     init_game();
@@ -152,7 +132,7 @@ void singleplayergame(int speed, int mode) {
   
     int highestScore = max(player1.score, player2.score); 
     winner.score = highestScore;
-    endGameSingleplayer(playerwinner, highestScore);
+    endgame_singleplayer(playerwinner, highestScore);
 } 
 
 void ai_move_mode(int speed, int mode) {
@@ -187,6 +167,11 @@ void ai_move(int mode) {
     } // else remain position
 }
 
+/* 
+ * AI movement. Is called less or more frequently depending on the difficulty of the game.
+ * Moves up if the balls location is over the racket and down if the ball is lower.
+ * Remains its position if the ball is on eye-level to the racket.   
+ */
 /* void ai_move(void) {
     if (ball_Y < racket1_Y) {
         move_racket(2, 1);
@@ -194,6 +179,8 @@ void ai_move(int mode) {
         move_racket(2, -1);
     } // else remain position
 } */
+
+
 
 /* Moves racket one pixel in desired direction */
 void move_racket(int racket, int direction) {
@@ -263,7 +250,7 @@ void pause_game(void) {
     }
 
     clear_section(x, y, 88, 7);
-    display_count_down();
+    display_countdown();
 }
 
 /* 
@@ -285,7 +272,7 @@ int ball_move(void) {
     if (ball_X == 2 || ball_X == 1) {   
         if (check_if_pixel_is_lit(1, ball_Y) == 1 || check_if_pixel_is_lit(1, ball_Y + 1) == 1) { // because ball is 2 pixel wide 
             speed_X *= -1;
-            speed_Y = speedYUpdate(1);
+            speed_Y = speed_Y_update(1);
             player1.score++;
             update_scoreboard();
         } else { 
@@ -297,7 +284,7 @@ int ball_move(void) {
     else if (ball_X == 125 || ball_X == 126) { 
         if (check_if_pixel_is_lit(127, ball_Y) == 1 || check_if_pixel_is_lit(127, ball_Y + 1) == 1) {  
             speed_X *= -1;
-            speed_Y = speedYUpdate(2);
+            speed_Y = speed_Y_update(2);
             player2.score++;
             update_scoreboard();
         } else {    
@@ -318,6 +305,7 @@ int ball_move(void) {
 
     /* New ball coordinates */    
     ball_X += speed_X;
+
     ball_Y += speed_Y;
 
     /* Correct bounce angle */
@@ -332,7 +320,7 @@ int ball_move(void) {
             ball_Y += speed_Y;
         }
         
-    } */ 
+    }   */
 
     display_ball((int)ball_X, (int)ball_Y);
     return 0;
@@ -343,7 +331,7 @@ int ball_move(void) {
  *   Value/direction is based on how far from the center of the paddle the ball hits.
  *   The further away, the more extreme the angle 
  */
-float speedYUpdate(int racket) {
+float speed_Y_update(int racket) {
     //count = 128;
 
     float racketY;

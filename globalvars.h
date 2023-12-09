@@ -1,5 +1,6 @@
-/*
-Define global variables. initialized in initializations.c
+/**
+ * Header file for global variables. 
+ * Written by Chloe W, Seerat Y
 */
 #include <stdint.h> 
 #include <pic32mx.h>
@@ -28,9 +29,5 @@ struct player player1;
 struct player player2;
 struct player winner;
 
-
-
-
-//void interruptinit(void)
 
 #endif  

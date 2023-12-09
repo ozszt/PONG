@@ -1,15 +1,18 @@
 /**
  * Functions related to displaying and choosing from menu screens.
- * 
- * Author: Seerat Yasir
- * Last edited: 30-11-2023
- *  
+ * Written by Seerat Yasir, Chloe Wabingga
+ * Last edited: 2023-12-08
 */
 
 #include "globalvars.h"
-#include "menuHeader.h"
+#include "menu.h"
 
-int navigateMainScreen(int gameMode, int difficulty, int ai_mode) {
+/** 
+ * Navigate the main screen.
+ * BTN1 is used to confirm a selection.
+ * BTN4 is used to navigate between options.
+*/
+int navigate_main_screen(int gamemode, int difficulty) {
     display_clear();
     int option = 0;  
 
@@ -17,16 +20,16 @@ int navigateMainScreen(int gameMode, int difficulty, int ai_mode) {
         if (btn4() == 1) {
             option++;
             option = option % 3;
-            delay(200);
+            delay(250);
             display_clear();
         }
-
+        
         display_string(1, 1, "Play");
         display_string(1, 13, "Modes");
         display_string(1, 23, "Highscores");
 
         if (option == 0) {  // Light up right option by underlining it
-            display_line(1, 30, 9);
+            display_line(1, 32, 9);
         } else if (option == 1) {  
             display_line(1, 42, 21);
         } else if (option == 2) {  
@@ -36,27 +39,36 @@ int navigateMainScreen(int gameMode, int difficulty, int ai_mode) {
         display_update();
     }
     
+    /* Play the game */
     if (option == 0) {
         delay(200);
         display_clear();
-        playGame(gameMode, difficulty, ai_mode);
-    } else if (option == 1) {
+        play_game(gamemode, difficulty);
+    } 
+    /* Choose gamemodes and difficulty*/
+    else if (option == 1) {
         delay(200);
         display_clear();
-        chooseMode(gameMode, difficulty, ai_mode);
-    } else if (option == 2) {
+        choose_mode(gamemode, difficulty);
+    } 
+    /* Check the highscore menu*/
+    else if (option == 2) {
         delay(200);
         display_clear();
         highscore_menu();
     } 
+    
 }
 
-void chooseMode(int gameMode, int difficulty, int ai_mode) {
+/**
+ * Menu for choosing mode and difficulty
+*/
+void choose_mode(int gamemode, int difficulty) {
     while (btn1() == 0) {    
-
         if (btn4() == 1) {
-            gameMode++;
-            gameMode = gameMode % 2; //1 multi, 0 single
+            gamemode++;
+            /* 1 = multiplayer, 2 = Singleplayer*/
+            gamemode = gamemode % 2; 
             delay(250);
             display_clear();
         }
@@ -65,9 +77,9 @@ void chooseMode(int gameMode, int difficulty, int ai_mode) {
         display_string(1, 12, "Two players");
         display_string(1, 23, "Player vs AI");
 
-        if (gameMode == 0) {  // light up right option by underlining it
+        if (gamemode == 0) {  
             display_line(1, 97, 31);
-        } else if (gameMode == 1) {  
+        } else if (gamemode == 1) {  
             display_line(1, 90, 20);
         }
 
@@ -77,7 +89,7 @@ void chooseMode(int gameMode, int difficulty, int ai_mode) {
     delay(500);
     display_clear();
 
-    if (gameMode == 0)
+    if (gamemode == 0)
     {   
         while (btn1() == 0) { 
             if (btn4() == 1) {
@@ -129,11 +141,21 @@ void chooseMode(int gameMode, int difficulty, int ai_mode) {
     }
 
     delay(250);
-    navigateMainScreen(gameMode,difficulty);
+    navigate_main_screen(gamemode,difficulty);
 }
 
 /* Clear display to imitate a black offline screen */
-void displayEndScreen() {
+void display_black_screen() {
     display_clear();
+
+    while (1)
+    {
+        if (btn1() == 1 || btn2() == 1 || btn3() == 1 || btn4() == 1)
+        {
+            delay(300);
+            start_anim();
+        }
+    }
+    
 }
 

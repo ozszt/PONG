@@ -1,19 +1,17 @@
 /**
  * Functions related to displaying and storing highscores of players.
- * Modified by Chloe Wabingga, 2023-11-28
+ * Written by Chloe Wabingga, Seerat Yasir
+ * Modified 2023-12-08
 */
 
 #include "highscore.h"
-#include "menuHeader.h"
-
-/**
- * 
-*/
+#include "menu.h"
 
 
-/** Called after a game has ended*/
+/* Called after a game has ended */
 void check_score(){
     int rank = 0;
+
     for(rank = 0; rank < 10; rank++){
         if (winner.score >= highscore_list[rank].score)
         {
@@ -25,12 +23,13 @@ void check_score(){
             break;
         }
     }
-        
-    navigateMainScreen(gameMode,difficulty);
+
+    navigate_main_screen(gamemode,difficulty);
         
 }
 
 /**
+ * Set initials to a highscore
  * BUG: Might show a random symbol next to the letters when scrolling through the alphabet
 */
 void set_initials() {
@@ -136,10 +135,9 @@ void update_score(int rank){
     
 }
 
+/* Initialize highscore list */
 void highscore_init(){
-    /* Initialize highscore list */
-    highscore_list[0].score = 10;
-    strcpy(&highscore_list[0].name, "mee");
+    highscore_list[0].score = 0;
     highscore_list[1].score = 0;
     highscore_list[2].score = 0;
     highscore_list[3].score = 0;
@@ -151,8 +149,10 @@ void highscore_init(){
     highscore_list[9].score = 0; 
 }
 
+/* Highscore menu */
 void highscore_menu(){
     int i = 0;
+
     while (btn1() == 0)
     {
         char score_str[100];
@@ -161,17 +161,18 @@ void highscore_menu(){
         /* Scroll*/
         if (btn3() == 1 && i < 9)
         {
-            i++;
+            i--;
             delay(250);
             display_clear();
         }
         if (btn4() == 1 && i > 0)
         {
-            i--;
+            i++;
             delay(250);
             display_clear();
         }
 
+        /* Display score */
         display_string(1,1,"Highscore");
         sprintf(rank,"%d",i+1);
         strncat(rank,":",1);
@@ -197,8 +198,6 @@ void highscore_menu(){
     if (btn1() == 1)
     {   
         delay(250);
-        navigateMainScreen(1,0);
+        navigate_main_screen(gamemode,difficulty);
     }
-    
-    
 }

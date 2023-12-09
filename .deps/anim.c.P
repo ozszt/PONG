@@ -1,0 +1,2 @@
+anim.c.o: anim.c anim.h
+anim.c anim.h :

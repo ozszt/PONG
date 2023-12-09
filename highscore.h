@@ -1,3 +1,7 @@
+/**
+ * Header file for highscore.c
+ * Written by Chloe W, Seerat Y
+*/
 #ifndef HIGHSCORE_H_INCLUDED
 #define HIGHSCORE_H_INCLUDED
 #include <stdint.h> 

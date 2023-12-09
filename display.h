@@ -22,7 +22,7 @@
 
 
 /* Declare display-related functions from display.c */
-void display_image(int x, const uint8_t *data);
+void display_countdown();
 void display_init(void);
 void display_string(int x,int y, char *s);
 void display_update();
@@ -31,22 +31,20 @@ void display_pixel(int x, int y);
 void display_clear(void);
 void display_clear_pixel(int x, int y);
 void display_clear_page(int page);
+void clear_scoreboard(void);
 void display_line(int x1,int z1, int y1);
 void display_vertical(int x1,int z1, int y1);
 void display_ball(int x, int y);
 void clear_section(int x0, int y0, int x_len, int y_len);
 void clear_scoreboard(void);
+void clear_ball(int x, int y);
+void quicksleep(int cyc);
 int check_if_pixel_is_lit(int x1, int y1);
 
 /* Declare bitmap array containing font */
 extern const uint8_t const font[128*8];
-/* Declare bitmap array containing icon */
-extern const uint8_t const icon[128];
 /* Declare text buffer for display output */
 extern char textbuffer[16];
-
-void quicksleep(int cyc);
-// void display_debug( volatile int * const addr ); Add?
 
 char textbuffer[16];
 

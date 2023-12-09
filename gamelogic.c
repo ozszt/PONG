@@ -351,6 +351,19 @@ float speedYUpdate(int racket) {
     float x_rest = 1/x_prem; // x förlängningsfaktor för att få x = 1
     float y_correct = y_prem*x_rest; // because of sides being divisible
 
+    /* Lägger till den här. Ifall bollen inte ändrar vinkeln extrem med koden vi har, testa att köra detta.
+    Från uppg.beskrivning: The ball can hit the paddle from the Y direction as well (resulting in a heavily modified angle of reflection).
+
+    float y_answer;
+    if (ball_X == 1 || ball_X == 126) {
+        y_answer = y-prem;
+    } else {
+        y_answer = y_correct;
+    }
+
+    return y_answer;
+    */
+
     return y_correct;
 
     /* int pixelUpdate = 0;

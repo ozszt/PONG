@@ -238,7 +238,7 @@ void pause_game(void) {
     int x = 42;
 
     clear_section(x, y, 44, 4);
-    display_string(y, x, "Game Paused"); // takes up 44x4 pixels
+    display_string(y, x, "Game Paused"); // takes up 44x4 pixels. May need to be changed
     
     while(sw1() == 1) {
         // do nothing but endlessly loop

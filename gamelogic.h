@@ -33,11 +33,10 @@ int racket2_Y;
 
 /* Ball coordinates */
 int ball_X;
-int ball_Y;
+float ball_Y;
 /* Ball speed */
 int speed_X;
-int speed_Y;
-int prev_Y;
+float speed_Y;
 
 void play_game(int gamemode, int difficulty);
 void init_game(void);

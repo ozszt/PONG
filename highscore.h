@@ -28,7 +28,4 @@ char letter[26] = { "ABCDEFGHIJKLMNOPQRSTUVWXYZ" };
 //char* letter =  "ABCDEFGHIJKLMNOPQRSTUVWXYZ" ;
 struct highscore highscore_list[10];
 
-
-
-
 #endif

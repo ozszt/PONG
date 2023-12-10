@@ -45,7 +45,6 @@ void init_game(){
     // Ball starting values 
     ball_X = 64;
     ball_Y = 16;
-    prev_Y = 16;
     speed_X = -1;  // Ball always goes to player 1 at the start
     speed_Y = 0; // Ball goes straight in the beginning
 
@@ -53,7 +52,7 @@ void init_game(){
 
     display_vertical(racket1_Y, racket1_Y + RACKET_HEIGHT, racket1_X);
     display_vertical(racket2_Y, racket2_Y + RACKET_HEIGHT, racket2_X);
-    display_ball(ball_X, ball_Y);
+    display_ball(ball_X, (int)ball_Y);
     update_scoreboard();
 }
 
@@ -184,7 +183,7 @@ void move_racket(int racket, int direction) {
 int ball_move(void) {
     float angle;
 
-    clear_ball(ball_X, ball_Y);
+    clear_ball(ball_X, (int)ball_Y);
     /* If ball hits the scoreboard, part of the scoreboard is cleared with the ball. Thus, we need to update it. */
     if (ball_Y <= 7 && ball_X >= 43 && ball_X <= 84) {
         update_scoreboard();
@@ -192,7 +191,7 @@ int ball_move(void) {
 
     /* Ball hits left racket */
     if (ball_X == 2 || ball_X == 1) {   
-        if (check_if_pixel_is_lit(1, ball_Y) == 1 || check_if_pixel_is_lit(1, ball_Y + 1) == 1) { // Because ball is 2x2 
+        if (check_if_pixel_is_lit(1, (int)ball_Y) == 1 || check_if_pixel_is_lit(1, (int)ball_Y + 1) == 1) { // Because ball is 2x2 
             speed_X *= -1;
             speed_Y = speed_Y_update(1);
             player1.score++;
@@ -204,7 +203,7 @@ int ball_move(void) {
     } 
     /* Ball hits right racket or it's edge from y direction */
     else if (ball_X == 125 || ball_X == 126) { 
-        if (check_if_pixel_is_lit(127, ball_Y) == 1 || check_if_pixel_is_lit(127, ball_Y + 1) == 1) {  
+        if (check_if_pixel_is_lit(127, (int)ball_Y) == 1 || check_if_pixel_is_lit(127, (int)ball_Y + 1) == 1) {  
             speed_X *= -1;
             speed_Y = speed_Y_update(2);
             player2.score++;
@@ -224,7 +223,7 @@ int ball_move(void) {
     ball_X += speed_X;
     ball_Y += speed_Y;
 
-    display_ball(ball_X, ball_Y);
+    display_ball(ball_X, (int)ball_Y);
     return 0;
 }
 
@@ -337,7 +336,7 @@ void ai_move(int mode) {
     int ball_Y_position;
 
     if (mode == 0) {
-        ball_Y_position = ball_Y;
+        ball_Y_position = (int)ball_Y;
     } else {
         ball_Y_position = (int)(ball_Y + speed_Y);   // predict ball's next move
     }

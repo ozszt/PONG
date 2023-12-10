@@ -63,7 +63,17 @@ void endgame_singleplayer(int player, int score) {
             if (btn4() == 1)
             {
                 delay(100);
-                navigate_main_screen(gamemode,difficulty);
+
+                display_clear();
+                sprintf(scoreToDisplay, "Score: %d", score);
+                display_string(13, 16, scoreToDisplay);
+
+                while (btnclick() == 0)
+                {    
+                    LED_on();
+                }
+
+                check_score();
             }
         }
     } 

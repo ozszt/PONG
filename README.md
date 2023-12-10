@@ -12,8 +12,13 @@ The minigame can be compiled and run on the chipKIT Uno32 development board, or 
 
 ## Game instructions
 The project makes use of the butons to navigate the menu and play the game, as well as one of the switches for a specific function.
+
 **BTN1** Confirm a selection. Racket down for player 2.
+
 **BTN2** Racket up for player 2.
+
 **BTN3** Racket down for player 1. Scroll through letters in setting an initial menu.
+
 **BTN4** Scroll between options in main menu. Scroll through letters in setting an initial menu. Racket up for player 1.
+
 **SW1** Pause the game.

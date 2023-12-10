@@ -172,7 +172,7 @@ void highscore_menu(){
             delay(250);
             display_clear();
         }
-        if (btn4() == 1 && i < 10)
+        if (btn4() == 1 && i < 9)
         {
             i++;
             delay(250);

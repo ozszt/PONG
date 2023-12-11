@@ -102,6 +102,9 @@ void singleplayergame(int speed) {
 
     /* Game loop until winner has been declared*/
     while(playerwinner == 0) {
+	    if(sw1() == 1) {
+            pause_game();
+        } 
         playerwinner = ball_move();   
 
         /* Player 1*/
@@ -297,7 +300,7 @@ int max(int a, int b) {
 void pause_game(void) {
     display_clear();
     LED_on();
-    display_string(16, 62, "Game Paused"); 
+    display_string(62, 16, "Game Paused"); 
     
     while(sw1() == 1) {
         // do nothing but endlessly loop

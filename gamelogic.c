@@ -60,13 +60,13 @@ void init_game(){
 void multiplayergame(int speed) {
     init_game();
     int playerwinner = 0;
+	update_scoreboard();
 
     /* Game loop until a winner has been declared */
     while(playerwinner == 0) {
         if(sw1() == 1) {
             pause_game();
         } 
-        update_scoreboard();
         playerwinner = ball_move();    
 
         /* Player 1*/
@@ -98,10 +98,10 @@ void singleplayergame(int speed) {
     init_game();
     int mode = 1;
     int playerwinner = 0;
+        update_scoreboard();
 
     /* Game loop until winner has been declared*/
     while(playerwinner == 0) {
-        update_scoreboard();
         playerwinner = ball_move();   
 
         /* Player 1*/

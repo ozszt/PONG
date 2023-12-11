@@ -4,7 +4,6 @@
  * */
 
 #include "globalvars.h"
-#include <Wire.h>
 
 /**SW1: Pause game. Uses RD8
 
@@ -57,35 +56,4 @@ int btnclick (void){
     }
     
     return 0;
-}
-
-
-void I2C_init() {
-    //Serial.begin(9600);
-    Wire.begin();
-    // Additional setup code...
-}
- 
-void write_to_EEPROM(int address, uint8_t data) {
-    Wire.beginTransmission(0x50); // I2C address for the EEPROM
-    Wire.write((int)(address >> 8)); // High byte of address
-    Wire.write((int)(address & 0xFF)); // Low byte of address
-    Wire.write(data); // Data to write
-    Wire.endTransmission();
-    delay(5); // Delay to allow EEPROM to complete the write operation
-}
- 
-uint8_t read_from_EEPROM(int address) {
-    uint8_t data = 0;
-    Wire.beginTransmission(0x50); // I2C address for the EEPROM
-    Wire.write((int)(address >> 8)); // High byte of address
-    Wire.write((int)(address & 0xFF)); // Low byte of address
-    Wire.endTransmission();
-    Wire.requestFrom(0x50, 1); // Request one byte of data      Wire.receive()?
-    
-    if (Wire.available()) {
-    data = Wire.read(); // Read the data
-    }
-
-    return data;
 }

@@ -69,7 +69,6 @@ int main(void) {
 	display_init();
 	display_update();
 	portsinit();
-    I2C_init();
     highscore_init();
     display_black_screen();
 }
